@@ -5,7 +5,7 @@ does, what it costs, where it is listed, and how to get it or ask about it.
 
 Live: **https://juw12.github.io/makerstall/** · example stall: https://juw12.github.io/makerstall/?u=juw12
 
-![The start page and a stall](icons/social.png)
+![Makerstall: a striped awning, the line "Every maker gets a stall" and the picture of a real stall](icons/social.png)
 
 ## For buyers
 
@@ -62,6 +62,12 @@ Rules the page applies to this file, and to everything else it reads:
 - A listing with no `url` is marked "no link yet", so a reader knows it cannot be checked. A project with no
   `price` shows "Price not set". Nothing is filled in for you.
 - Dates are `YYYY-MM-DD`.
+
+## The look
+
+Paper, ink and one striped awning; each price hangs on a tag. The rules (colours with measured contrast, the two
+typefaces, layout, wording, and what is not allowed) are in [design.md](design.md). The typefaces are Caprasimo
+and Karla, served from [`fonts/`](fonts/) under the SIL Open Font License.
 
 ## What it does not do
 

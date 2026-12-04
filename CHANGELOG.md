@@ -2,6 +2,16 @@
 
 Made from `versions.json` by `scripts/make_changelog.py`. Do not edit by hand.
 
+## Build 3 (2026-12-04): Market stall look
+
+- A new look: paper, ink and a striped awning, with two typefaces of its own in place of the system font
+- Each project's price is a tag at the end of its row, so it is the first thing you read
+- A stall opens with whose stall it is; the picture to post stays in view beside the list
+- All, free, live and listed are buttons that say how many projects each holds
+- The start page has its own search box and shows the picture of a real stall
+- The picture you download now matches the page, and a search that finds nothing says so
+- GitHub stars are only mentioned for a project that has some
+
 ## Build 2 (2026-12-04): Products first
 
 - A stall now shows what the maker offers (anything with a price or a listing) before plain repos

@@ -6,14 +6,14 @@
 <title>Makerstall: every maker gets a stall</title>
 <meta name="description" content="Type a GitHub name and see everything that maker has built, what it costs and where it is listed. No account needed.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; img-src 'self' https://avatars.githubusercontent.com https://github.com data: blob:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'self'">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#f6efe2">
 <meta property="og:title" content="Makerstall: every maker gets a stall">
 <meta property="og:description" content="All of a maker's projects, their prices and where they are listed, on one page.">
 <meta property="og:image" content="https://juw12.github.io/makerstall/icons/social.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -28,8 +28,17 @@
 <main id="main" aria-live="polite">
   <section id="home" hidden>
     <div class="lead">
-      <h1>Every maker gets a stall.</h1>
-      <p>Type a GitHub name above. You get everything that person has built on one page: what it does, what it costs, where it is listed, and how to get it or ask about it. No account, nothing to install.</p>
+      <div class="lead-text">
+        <h1>Every maker gets a stall.</h1>
+        <p>Type a GitHub name. You get everything that person has built on one page: what it does, what it costs, where it is listed, and how to get it or ask about it. No account, nothing to install.</p>
+        <form class="lookup big" id="lookup-home" role="search">
+          <label class="hidden" for="who-home">GitHub name</label>
+          <input id="who-home" name="u" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="GitHub name">
+          <button type="submit">Open stall</button>
+        </form>
+        <p class="note tries">Try <a href="?u=juw12">juw12</a> or <a href="?u=torvalds">torvalds</a>. Any GitHub name works.</p>
+      </div>
+      <a class="sample" href="?u=juw12"><img src="icons/sample-card.png" alt="The numbers of juw12's stall as a picture: projects, free ones, and where they are listed" width="600" height="520"><span id="sample-note">juw12's stall as drawn on 4 Dec 2026. Open the live one.</span></a>
     </div>
     <div class="columns">
       <section aria-labelledby="makers-title">
@@ -56,29 +65,34 @@
   </section>
 
   <section id="stall" hidden>
-    <div class="maker">
-      <img id="avatar" alt="" width="88" height="88">
-      <div class="maker-text">
-        <h1 id="maker-name"></h1>
-        <p id="maker-line"></p>
-        <div class="actions" id="maker-actions"></div>
+    <aside class="sign" aria-label="About this maker">
+      <div class="maker">
+        <img id="avatar" alt="" width="88" height="88">
+        <div class="maker-text">
+          <p class="kicker">Stall of</p>
+          <h1 id="maker-name"></h1>
+          <p id="maker-line"></p>
+        </div>
       </div>
+      <div class="actions" id="maker-actions"></div>
+      <p class="note" id="stall-note"></p>
+      <figure class="card">
+        <canvas id="card" role="img" aria-label="The stall's numbers as a picture"></canvas>
+        <figcaption><button type="button" id="save-card">Download the card</button><button type="button" class="plain" id="copy-link">Copy the link</button><span id="copied" role="status"></span></figcaption>
+      </figure>
+    </aside>
+    <div class="goods">
+      <h2 class="goods-title" id="goods-title">On the stall</h2>
+      <div class="shows" id="shows" role="group" aria-label="Show"></div>
+      <div class="filters">
+        <label class="hidden" for="find">Find a project</label>
+        <input id="find" type="search" placeholder="Find a project">
+        <label class="hidden" for="sort">Order</label>
+        <select id="sort"><option value="popular">Products first, then most starred</option><option value="newest">Newest work first</option></select>
+        <span class="count" id="count"></span>
+      </div>
+      <ol class="projects" id="projects"></ol>
     </div>
-    <p class="note" id="stall-note"></p>
-    <figure class="card">
-      <canvas id="card" role="img" aria-label="The stall's numbers as a picture"></canvas>
-      <figcaption><button type="button" id="save-card">Download the card</button><button type="button" class="plain" id="copy-link">Copy the link</button><span id="copied" role="status"></span></figcaption>
-    </figure>
-    <div class="filters">
-      <label class="hidden" for="find">Find a project</label>
-      <input id="find" type="search" placeholder="Find a project">
-      <label class="hidden" for="show">Show</label>
-      <select id="show"></select>
-      <label class="hidden" for="sort">Order</label>
-      <select id="sort"><option value="popular">Products first, then most starred</option><option value="newest">Newest work first</option></select>
-      <span class="count" id="count"></span>
-    </div>
-    <ul class="projects" id="projects"></ul>
   </section>
 
   <section id="message" hidden><h1 id="message-title"></h1><p id="message-text"></p><a href="./">Back to the start</a></section>
@@ -93,6 +107,6 @@
   <div class="row-title"><h2 id="versions-title">Version history</h2><form method="dialog"><button class="plain">Close</button></form></div>
   <div id="versions-list"></div>
 </dialog>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
