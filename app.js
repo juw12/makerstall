@@ -1,0 +1,213 @@
+// Makerstall page. Data is shown with textContent only (see el()): nothing from GitHub or a maker's file is ever HTML.
+import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, buildStall, filterProjects, limitMessage, listingText, parseFunding, readBoard, safeUrl, validName } from "./core.js?v=1";
+import { drawCard } from "./card.js?v=1";
+
+const API = "https://api.github.com";
+const RAW = "https://raw.githubusercontent.com";
+const HOUR = 3600000;
+const $ = (id) => document.getElementById(id);
+
+function el(tag, props = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key === "text") node.textContent = value;
+    else if (key === "class") node.className = value;
+    else if (key === "href") { const url = value.startsWith("?") ? value : safeUrl(value); if (url) node.setAttribute("href", url); }
+    else node.setAttribute(key, value);
+  }
+  if (tag === "a" && !String(props.href || "").startsWith("?")) { node.target = "_blank"; node.rel = "noopener noreferrer"; }
+  for (const child of children) if (child) node.append(child);
+  return node;
+}
+
+const store = {
+  get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or off: the page still works */ } },
+};
+
+class Failure extends Error {
+  constructor(status, reset) { super("lookup failed"); this.status = status; this.reset = reset; }
+}
+
+async function github(path) {
+  let response;
+  try { response = await fetch(API + path, { headers: { Accept: "application/vnd.github+json" } }); } catch { throw new Failure(0, 0); }
+  if (!response.ok) throw new Failure(response.status, Number(response.headers.get("x-ratelimit-reset")) || 0);
+  return response.json();
+}
+
+async function optional(url, kind) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return null;
+    return kind === "json" ? await response.json() : await response.text();
+  } catch { return null; }
+}
+
+// Fresh data when GitHub answers; the last saved copy when it does not (offline, or the hourly limit is used up).
+async function saved(key, load) {
+  const kept = store.get(key);
+  if (kept && Date.now() - kept.at < HOUR) return { ...kept, stale: false };
+  try {
+    const fresh = { at: Date.now(), data: await load() };
+    store.set(key, fresh);
+    return { ...fresh, stale: false };
+  } catch (failure) {
+    if (kept) return { ...kept, stale: true };
+    throw failure;
+  }
+}
+
+async function loadStall(login) {
+  const user = await github(`/users/${login}`);
+  if (user.type && user.type !== "User" && user.type !== "Organization") throw new Failure(404, 0);
+  const repos = [];
+  for (let page = 1; page <= 3; page++) {
+    const part = await github(`/users/${login}/repos?per_page=100&sort=pushed&type=owner&page=${page}`);
+    repos.push(...part);
+    if (part.length < 100) break;
+  }
+  const name = user.login;
+  const [own, hosted, fundingA, fundingB] = await Promise.all([
+    optional(`${RAW}/${name}/${name}/HEAD/${MARKET_FILE}`, "json"),
+    optional(`makers/${name.toLowerCase()}.json`, "json"),
+    optional(`${RAW}/${name}/.github/HEAD/.github/FUNDING.yml`, "text"),
+    optional(`${RAW}/${name}/${name}/HEAD/.github/FUNDING.yml`, "text"),
+  ]);
+  return { user, repos, market: own || hosted, funding: parseFunding(fundingA || fundingB || "") };
+}
+
+const dateText = (time) => new Date(time).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+
+function show(id) {
+  for (const section of ["home", "stall", "message"]) $(section).hidden = section !== id;
+}
+
+function fail(title, words) {
+  $("message-title").textContent = title;
+  $("message-text").textContent = words;
+  show("message");
+}
+
+function projectItem(login, project) {
+  const chips = el("div", { class: "chips" }, [
+    el("span", { class: `chip ${project.price.kind}`, text: project.price.label }),
+    el("span", { class: "chip", text: `${project.stars.toLocaleString("en-US")} star${project.stars === 1 ? "" : "s"}` }),
+    project.language && el("span", { class: "chip", text: project.language }),
+    project.archived && el("span", { class: "chip", text: "No longer updated" }),
+  ]);
+  const listings = project.listings.length ? el("ul", { class: "listings" }, project.listings.map((entry) =>
+    el("li", {}, [entry.url ? el("a", { href: entry.url, text: listingText(entry) }) : el("span", { text: listingText(entry) })]))) : null;
+  const ask = askLink(login, project);
+  const actions = el("div", { class: "actions" }, [
+    project.buy && el("a", { class: "button", href: project.buy, text: project.price.kind === "paid" ? `Get it · ${project.price.label}` : "Get it" }),
+    project.page && el("a", { class: project.buy ? "button plain" : "button", href: project.page, text: "Open" }),
+    project.code && el("a", { class: "button plain", href: project.code, text: "Code" }),
+    ask && el("a", { class: "button plain", href: ask, text: "Ask the maker" }),
+  ]);
+  return el("li", { class: "project" }, [
+    el("h3", { text: project.name }),
+    project.tagline && el("p", { text: project.tagline }),
+    chips, listings, actions,
+  ]);
+}
+
+function renderProjects(login, stall) {
+  const kept = filterProjects(stall.projects, { query: $("find").value, show: $("show").value, sort: $("sort").value });
+  $("projects").replaceChildren(...kept.map((project) => projectItem(login, project)));
+  $("count").textContent = `${kept.length} of ${stall.projects.length}`;
+}
+
+async function openStall(login) {
+  document.title = `${login} on Makerstall`;
+  fail("Opening the stall…", "");
+  let result;
+  try { result = await saved(`makerstall:${login.toLowerCase()}`, () => loadStall(login)); } catch (failure) {
+    return fail("That stall cannot be opened", limitMessage(failure.status, failure.reset));
+  }
+  const stall = buildStall(result.data.user, result.data.repos, result.data.market, result.data.funding);
+  const maker = stall.maker;
+  $("avatar").src = maker.avatar || "icons/icon-192.png";
+  $("maker-name").textContent = maker.name;
+  $("maker-line").textContent = [`@${maker.login}`, maker.tagline].filter(Boolean).join(" · ");
+  $("maker-actions").replaceChildren(
+    ...[maker.contact && el("a", { class: "button", href: maker.contact, text: "Contact" }),
+      maker.url && el("a", { class: "button plain", href: maker.url, text: "Follow on GitHub" }),
+      ...stall.support.map((entry) => el("a", { class: "button plain", href: entry.url, text: `Support: ${entry.name}` }))].filter(Boolean));
+  const when = dateText(result.at);
+  $("stall-note").textContent = [
+    result.stale ? `GitHub did not answer, so this is the copy saved on ${when}.` : "",
+    stall.hasMarket ? "" : "This maker has not added prices or listings yet. Stars and links come straight from GitHub.",
+  ].filter(Boolean).join(" ");
+  drawCard($("card"), stall, when);
+  $("show").replaceChildren(...Object.entries(SHOWS).map(([value, label]) => el("option", { value, text: label })));
+  for (const id of ["find", "show", "sort"]) $(id).oninput = () => renderProjects(maker.login, stall);
+  $("save-card").onclick = () => $("card").toBlob((blob) => {
+    const link = el("a", { download: `makerstall-${maker.login}.png` });
+    link.href = URL.createObjectURL(blob);
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+  $("copy-link").onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href); $("copied").textContent = "Link copied."; } catch { $("copied").textContent = location.href; }
+  };
+  renderProjects(maker.login, stall);
+  show("stall");
+}
+
+async function openHome() {
+  show("home");
+  const pinned = (await optional("makers.json", "json")) || [];
+  let issues = [];
+  let note = "";
+  try { issues = (await saved("makerstall:board", () => github(`/repos/${HOME_REPO}/issues?state=open&per_page=100`))).data; } catch (failure) {
+    note = limitMessage(failure.status === 404 ? 0 : failure.status, failure.reset);
+  }
+  const board = readBoard(issues, pinned);
+  $("makers").replaceChildren(...board.makers.map((maker) => el("li", {}, [
+    el("a", { href: `?u=${maker.login}` }, [el("img", { src: `https://github.com/${maker.login}.png?size=96`, alt: "", width: "44", height: "44", loading: "lazy" }),
+      el("span", {}, [el("b", { text: maker.login }), maker.note && el("small", { text: maker.note })])]),
+  ])));
+  $("makers-note").textContent = "";
+  $("wanted").replaceChildren(...board.wanted.map((entry) => el("li", {}, [
+    el("a", { href: entry.url, text: entry.title }),
+    el("small", { text: [entry.by && `@${entry.by}`, entry.day, `${entry.replies} repl${entry.replies === 1 ? "y" : "ies"}`].filter(Boolean).join(" · ") }),
+  ])));
+  $("wanted-note").textContent = board.wanted.length ? "" : note || "Nothing is wanted right now. Be the first to ask.";
+}
+
+async function openVersions() {
+  const data = await optional("versions.json", "json");
+  const releases = (data && data.releases) || [];
+  $("versions-list").replaceChildren(...releases.map((release, index) => {
+    const running = Number(release.build) === BUILD;
+    const summary = el("summary", { text: `Build ${release.build} · ${release.date} · ${release.title}${running ? " · running now" : ""} · ${release.changes.length} change${release.changes.length === 1 ? "" : "s"}` });
+    const details = el("details", {}, [summary, el("ul", {}, release.changes.map((change) => el("li", { text: change })))]);
+    details.open = index === 0;
+    return details;
+  }));
+  if (!releases.length) $("versions-list").textContent = "The list could not be loaded.";
+  $("versions").showModal();
+}
+
+function start() {
+  $("versions-open").textContent = `build ${BUILD}, version history`;
+  $("source").href = `https://github.com/${HOME_REPO}`;
+  $("format").href = `https://github.com/${HOME_REPO}#your-own-prices-and-listings`;
+  $("join").href = `https://github.com/${HOME_REPO}/issues/new?template=join.yml`;
+  $("post").href = `https://github.com/${HOME_REPO}/issues/new?template=wanted.yml`;
+  $("versions-open").onclick = openVersions;
+  $("lookup").onsubmit = (event) => {
+    event.preventDefault();
+    const name = $("who").value.trim().replace(/^@/, "").replace(/^https:\/\/github\.com\//i, "").replace(/\/.*$/, "");
+    if (validName(name)) location.search = `?u=${name}`;
+    else fail("That is not a GitHub name", "A GitHub name has letters, digits and single dashes, 39 characters at most.");
+  };
+  const asked = new URLSearchParams(location.search).get("u");
+  if (asked === null) openHome();
+  else if (validName(asked)) { $("who").value = asked; openStall(asked); }
+  else fail("That is not a GitHub name", "A GitHub name has letters, digits and single dashes, 39 characters at most.");
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+start();

@@ -1,0 +1,703 @@
+{
+ "makerstall": 1,
+ "support": [
+  {
+   "name": "GitHub Sponsors",
+   "url": "https://github.com/sponsors/juw12"
+  },
+  {
+   "name": "Trakteer",
+   "url": "https://trakteer.id/juw12"
+  }
+ ],
+ "projects": {
+  "batam-uncle-says": {
+   "name": "Batam Uncle Says",
+   "tagline": "Batam day trips from Singapore, planned around your ferry",
+   "price": "Free",
+   "url": "https://juw12.github.io/batam-uncle-says/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-08-30",
+     "url": ""
+    }
+   ]
+  },
+  "bilas": {
+   "name": "Bilas",
+   "tagline": "A quiet first-person 3D coin laundry with live ASMR sound",
+   "price": "Free",
+   "url": "https://juw12.github.io/bilas/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-20",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-03-22",
+     "url": ""
+    }
+   ]
+  },
+  "buddy": {
+   "name": "Buddy",
+   "tagline": "An AI pointer next to your mouse that shows where to click",
+   "price": "Free",
+   "url": "https://juw12.github.io/buddy/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-16",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-02-22",
+     "url": ""
+    }
+   ]
+  },
+  "cairn": {
+   "name": "Cairn",
+   "tagline": "A second brain that lives in your Git repo as Markdown",
+   "price": "Free",
+   "url": "https://juw12.github.io/cairn/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-09",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-01-04",
+     "url": ""
+    },
+    {
+     "site": "PeerPush",
+     "status": "in the free queue",
+     "date": "",
+     "url": "https://peerpush.com/p/cairn-42ab7421"
+    }
+   ]
+  },
+  "earlystar": {
+   "name": "EarlyStar",
+   "tagline": "Find GitHub repos before they trend",
+   "price": "Free",
+   "url": "https://juw12.github.io/earlystar/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-15",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-02-15",
+     "url": ""
+    }
+   ]
+  },
+  "gate": {
+   "name": "gate",
+   "tagline": "A merge gate for code written by AI agents",
+   "price": "Free",
+   "url": "https://juw12.github.io/gate/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-14",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-02-01",
+     "url": ""
+    }
+   ]
+  },
+  "goalie": {
+   "name": "Goalie",
+   "tagline": "Check AI agent skills and MCP servers before you trust them",
+   "price": "Free",
+   "url": "https://juw12.github.io/goalie/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-10",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-01-11",
+     "url": ""
+    }
+   ]
+  },
+  "hoki": {
+   "name": "Hoki",
+   "tagline": "A calm waving lucky cat for your phone and Windows desktop",
+   "price": "Free",
+   "url": "https://juw12.github.io/hoki/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-27",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-05-03",
+     "url": ""
+    }
+   ]
+  },
+  "inti": {
+   "name": "Inti",
+   "tagline": "A small Rust microkernel OS you can break in the browser",
+   "price": "Free",
+   "url": "https://juw12.github.io/inti/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-09-13",
+     "url": ""
+    }
+   ]
+  },
+  "jepret": {
+   "name": "Jepret",
+   "tagline": "Photos in, stock upload files out, all in your browser",
+   "price": "Free",
+   "url": "https://juw12.github.io/jepret/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-07-05",
+     "url": ""
+    }
+   ]
+  },
+  "kemudi": {
+   "name": "Kemudi",
+   "tagline": "Steering knobs for a local language model, each measured",
+   "price": "Free",
+   "url": "https://juw12.github.io/p/kemudi/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-21",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-03-29",
+     "url": ""
+    }
+   ]
+  },
+  "kilat": {
+   "name": "Kilat",
+   "tagline": "A small language for engineering maths with checked units",
+   "price": "Free",
+   "url": "https://juw12.github.io/kilat/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-30",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-05-17",
+     "url": ""
+    }
+   ]
+  },
+  "lahap": {
+   "name": "Lahap",
+   "tagline": "Snap a meal, see protein and calories against your goal",
+   "price": "Free",
+   "url": "https://juw12.github.io/lahap/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-08-16",
+     "url": ""
+    }
+   ]
+  },
+  "lineup": {
+   "name": "Lineup",
+   "tagline": "Six OpenCode agents that pick their own models by test",
+   "price": "Free",
+   "url": "https://juw12.github.io/lineup/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-18",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-03-08",
+     "url": ""
+    }
+   ]
+  },
+  "meetline": {
+   "name": "Meetline",
+   "tagline": "Find the fairest place for 2 to 8 people to meet",
+   "price": "Free",
+   "url": "https://juw12.github.io/meetline/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-08-02",
+     "url": ""
+    }
+   ]
+  },
+  "mise": {
+   "name": "Mise",
+   "tagline": "A quiet kitchen game with sound synthesised live",
+   "price": "Free",
+   "url": "https://juw12.github.io/mise/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-26",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-04-19",
+     "url": ""
+    }
+   ]
+  },
+  "mlbb-blame": {
+   "name": "Who Threw?",
+   "tagline": "Settle who threw your Mobile Legends match, with the maths",
+   "price": "Free",
+   "url": "https://juw12.github.io/mlbb-blame/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2027-01-03",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-05-31",
+     "url": ""
+    }
+   ]
+  },
+  "morrow": {
+   "name": "Morrow",
+   "tagline": "Curated news, a stock desk and a portfolio with alerts",
+   "price": "Free",
+   "url": "https://juw12.github.io/morrow/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-08-23",
+     "url": ""
+    }
+   ]
+  },
+  "neon-coast": {
+   "name": "Neon Coast",
+   "tagline": "A 3D city sandbox with cars, jobs and chases, in a browser",
+   "price": "Free",
+   "url": "https://juw12.github.io/neon-coast/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-19",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-03-15",
+     "url": ""
+    }
+   ]
+  },
+  "nongkrong": {
+   "name": "Nongkrong",
+   "tagline": "Sit at a table in a 3D cafe; only your table hears you",
+   "price": "Free",
+   "url": "https://juw12.github.io/nongkrong/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2027-01-02",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-05-24",
+     "url": ""
+    }
+   ]
+  },
+  "nudge": {
+   "name": "Nudge",
+   "tagline": "See which friends you have been leaving on read",
+   "price": "Free",
+   "url": "https://juw12.github.io/nudge/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-07-26",
+     "url": ""
+    }
+   ]
+  },
+  "peakwise": {
+   "name": "Peakwise",
+   "tagline": "Does a battery pay back for a Taiwan factory? A 60 s check",
+   "price": "Free",
+   "url": "https://juw12.github.io/peakwise/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-09-06",
+     "url": ""
+    }
+   ]
+  },
+  "precedent": {
+   "name": "precedent",
+   "tagline": "Stops AI coding agents giving up or claiming done unchecked",
+   "price": "Free",
+   "url": "https://juw12.github.io/p/precedent/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-11",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-01-18",
+     "url": ""
+    }
+   ]
+  },
+  "retrace": {
+   "name": "Retrace",
+   "tagline": "Find the AI, model and prompt behind an image or text",
+   "price": "Free",
+   "url": "https://juw12.github.io/retrace/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-22",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-04-05",
+     "url": ""
+    }
+   ]
+  },
+  "riak": {
+   "name": "Riak",
+   "tagline": "A cozy aquarium you look after a few minutes a day",
+   "price": "Free",
+   "url": "https://juw12.github.io/riak/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-12",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-01-25",
+     "url": ""
+    }
+   ]
+  },
+  "ruang": {
+   "name": "Ruang",
+   "tagline": "Room photos to a priced 3D plan you can re-style",
+   "price": "Free",
+   "url": "https://juw12.github.io/ruang/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-07-12",
+     "url": ""
+    }
+   ]
+  },
+  "scentvec": {
+   "name": "scentvec",
+   "tagline": "Find similar perfumes from their notes, or blend two",
+   "price": "Free",
+   "url": "https://juw12.github.io/scentvec/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-06-28",
+     "url": ""
+    }
+   ]
+  },
+  "skillmouse": {
+   "name": "SkillMouse",
+   "tagline": "Run agent skills on any model, from your mouse",
+   "price": "Free",
+   "url": "https://juw12.github.io/skillmouse/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-17",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-03-01",
+     "url": ""
+    }
+   ]
+  },
+  "spry": {
+   "name": "Spry",
+   "tagline": "Keeps an old computer quick by holding back background apps",
+   "price": "Free",
+   "url": "https://juw12.github.io/p/spry/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2027-01-04",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-06-07",
+     "url": ""
+    }
+   ]
+  },
+  "steward": {
+   "name": "Steward",
+   "tagline": "Keeps your customer-facing AI chatbot on its job",
+   "price": "Free",
+   "url": "https://juw12.github.io/steward/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-23",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-04-12",
+     "url": ""
+    }
+   ]
+  },
+  "tagalong": {
+   "name": "Tagalong",
+   "tagline": "Plan a group trip: vote, build the days, split the bills",
+   "price": "Free",
+   "url": "https://juw12.github.io/tagalong/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-07-19",
+     "url": ""
+    }
+   ]
+  },
+  "talos": {
+   "name": "Talos",
+   "tagline": "The AI coding agent that says how it checked its own work",
+   "price": "Free",
+   "url": "https://juw12.github.io/talos/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-08",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-09-20",
+     "url": ""
+    },
+    {
+     "site": "PeerPush",
+     "status": "in the free queue",
+     "date": "",
+     "url": "https://peerpush.com/p/talos-b231e232"
+    }
+   ]
+  },
+  "teduh": {
+   "name": "Teduh",
+   "tagline": "A cozy solarpunk life sim on floating islands, in a browser",
+   "price": "Free",
+   "url": "https://juw12.github.io/teduh/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-13",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-02-08",
+     "url": ""
+    }
+   ]
+  },
+  "telisik": {
+   "name": "Telisik",
+   "tagline": "Search 23 public libraries at once, quoted word for word",
+   "price": "Free",
+   "url": "https://juw12.github.io/telisik/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-28",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-04-26",
+     "url": ""
+    }
+   ]
+  },
+  "titip": {
+   "name": "Titip",
+   "tagline": "Your Outlook desktop mail on your phone, served by your PC",
+   "price": "Free",
+   "url": "https://juw12.github.io/p/titip/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-06-14",
+     "url": ""
+    }
+   ]
+  },
+  "tolstack": {
+   "name": "tolstack",
+   "tagline": "Tolerance stack-up from a STEP assembly, straight to Excel",
+   "price": "Free",
+   "url": "https://juw12.github.io/tolstack/",
+   "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-29",
+     "url": ""
+    },
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-05-10",
+     "url": ""
+    }
+   ]
+  },
+  "vector-relay": {
+   "name": "Vector Relay",
+   "tagline": "See the AI chats on your PC from your phone and reply",
+   "price": "Free",
+   "url": "https://juw12.github.io/p/vector-relay/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-06-21",
+     "url": ""
+    }
+   ]
+  },
+  "vow": {
+   "name": "Vow",
+   "tagline": "Stake a promise; a witness signs your check-ins",
+   "price": "Free",
+   "url": "https://juw12.github.io/vow/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-08-09",
+     "url": ""
+    }
+   ]
+  }
+ }
+}

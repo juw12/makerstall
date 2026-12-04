@@ -1,0 +1,17 @@
+name: Wanted
+description: Say what tool or app you are looking for. It shows on the wanted board of the start page.
+title: "Wanted: "
+labels: ["wanted"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+      description: One job, in plain words. Say what you use today and what is missing.
+    validations:
+      required: true
+  - type: input
+    id: budget
+    attributes:
+      label: Would you pay for it? (optional)
+      placeholder: Free only / up to 5 USD a month / one-time

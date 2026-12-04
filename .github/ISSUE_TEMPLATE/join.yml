@@ -1,0 +1,13 @@
+name: List my stall
+description: Add yourself to the makers' directory on the start page. You are listed under the GitHub name you are signed in with.
+title: "Join the directory"
+labels: ["maker"]
+body:
+  - type: markdown
+    attributes:
+      value: "Press **Submit new issue** and you are in the directory within the hour. Close this issue to leave it."
+  - type: input
+    id: what
+    attributes:
+      label: What do you make? (optional)
+      placeholder: Small tools for teachers

@@ -1,0 +1,101 @@
+# Makerstall
+
+**Every maker gets a stall.** Type a GitHub name and see everything that person has built on one page: what it
+does, what it costs, where it is listed, and how to get it or ask about it.
+
+Live: **https://juw12.github.io/makerstall/** · example stall: https://juw12.github.io/makerstall/?u=juw12
+
+![The start page and a stall](icons/social.png)
+
+## For buyers
+
+- Open a stall with `?u=<github-name>`, or type the name in the box. No account, nothing to install.
+- Each project shows its price, a **Get it** or **Open** button, the code, and **Ask the maker** (opens an issue
+  on that project, only where the maker allows issues).
+- Find a project by word, show only free or priced ones, order by stars or by newest work.
+- Looking for a tool nobody has listed? **Post a request** on the wanted board. Makers read it.
+
+## For makers
+
+1. **Your stall already exists.** Open `https://juw12.github.io/makerstall/?u=your-github-name`. It lists your
+   public repos by stars, with the support links from your GitHub funding file.
+2. **Add prices and listings** with one file (next section).
+3. **Share the card.** Every stall draws its numbers as a picture you can download and post.
+4. **List yourself** on the start page: press *List yourself*. The directory shows the GitHub name that opened
+   the request, so nobody can list somebody else.
+
+## Your own prices and listings
+
+Put a file named `makerstall.json` in your profile repo (`your-name/your-name`, default branch). Everything in
+it is optional. Projects are keyed by repo name.
+
+```json
+{
+  "makerstall": 1,
+  "maker": {
+    "name": "Ada Example",
+    "tagline": "Small tools for people who print things",
+    "contact": "https://example.com/contact"
+  },
+  "support": [
+    { "name": "Ko-fi", "url": "https://ko-fi.com/ada" }
+  ],
+  "projects": {
+    "label-press": {
+      "name": "Label Press",
+      "tagline": "Print shelf labels from a spreadsheet",
+      "price": "USD 9",
+      "buy": "https://ada.gumroad.com/l/label-press",
+      "url": "https://ada.github.io/label-press/",
+      "listings": [
+        { "site": "Product Hunt", "status": "launched", "date": "2026-11-02", "url": "https://www.producthunt.com/posts/label-press" }
+      ]
+    }
+  }
+}
+```
+
+Rules the page applies to this file, and to everything else it reads:
+
+- Links must start with `https://`. Anything else is dropped.
+- Text is cut to a fixed length and shown as plain text only.
+- A listing with no `url` is marked "no link yet", so a reader knows it cannot be checked. A project with no
+  `price` shows "Price not set". Nothing is filled in for you.
+- Dates are `YYYY-MM-DD`.
+
+## What it does not do
+
+- **No payments.** Makerstall never handles money. "Get it" and "Support" open the maker's own links.
+- **No accounts, no server.** The page reads GitHub's public data in your browser. The directory and the wanted
+  board are GitHub issues of this repo, so posting to them needs a GitHub account.
+- **No follows, comments or messages.** Those need a server and are not built.
+- **GitHub allows 60 lookups an hour per network** without signing in. One stall costs 3 to 5. When the limit is
+  reached the page says when to retry and shows the last copy it saw (kept for one hour, and offline).
+- Stalls are ordered by stars. Private numbers (views, income) are not on a stall.
+
+## The four versions
+
+| Version | State |
+|---|---|
+| iPhone | Works now: open the site in Safari, Share, **Add to Home Screen**. It then opens full screen. |
+| Android | Works now the same way from Chrome (**Install app**). No store build yet. |
+| Windows | Works now in Edge or Chrome (**Install**). No download file yet. |
+| Mac | Works now in Safari (**Add to Dock**) or Chrome. No download file yet. |
+
+The version history is inside the app (footer, *version history*) and in [CHANGELOG.md](CHANGELOG.md).
+
+## Run and test
+
+```
+python -m http.server 8765      # then open http://127.0.0.1:8765/
+node --test tests/              # 15 tests, including hostile text and links in a maker's file
+python scripts/make_changelog.py --check
+```
+
+No build step and no dependencies. `core.js` holds the logic (no page access, so node can test it), `app.js`
+draws the page, `card.js` draws the picture, `sw.js` keeps the offline copy.
+
+`makers/juw12.json` is written by a script on the author's PC from his launch records; it passes the same
+checks as anybody's file.
+
+Security: [SECURITY.md](SECURITY.md). Licence: [MIT](LICENSE).

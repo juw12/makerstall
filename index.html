@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makerstall: every maker gets a stall</title>
+<meta name="description" content="Type a GitHub name and see everything that maker has built, what it costs and where it is listed. No account needed.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; img-src 'self' https://avatars.githubusercontent.com https://github.com data: blob:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:title" content="Makerstall: every maker gets a stall">
+<meta property="og:description" content="All of a maker's projects, their prices and where they are listed, on one page.">
+<meta property="og:image" content="https://juw12.github.io/makerstall/icons/social.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="28" height="28">Makerstall</a>
+  <form class="lookup" id="lookup" role="search">
+    <label class="hidden" for="who">GitHub name</label>
+    <input id="who" name="u" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="GitHub name, for example juw12">
+    <button type="submit">Open stall</button>
+  </form>
+</header>
+
+<main id="main" aria-live="polite">
+  <section id="home" hidden>
+    <div class="lead">
+      <h1>Every maker gets a stall.</h1>
+      <p>Type a GitHub name above. You get everything that person has built on one page: what it does, what it costs, where it is listed, and how to get it or ask about it. No account, nothing to install.</p>
+    </div>
+    <div class="columns">
+      <section aria-labelledby="makers-title">
+        <div class="row-title"><h2 id="makers-title">Makers on the floor</h2><a class="quiet" id="join" target="_blank" rel="noopener">List yourself</a></div>
+        <ul class="makers" id="makers"></ul>
+        <p class="note" id="makers-note"></p>
+      </section>
+      <section aria-labelledby="wanted-title">
+        <div class="row-title"><h2 id="wanted-title">Wanted</h2><a class="quiet" id="post" target="_blank" rel="noopener">Post a request</a></div>
+        <p class="note">Looking for a tool that does one thing? Say so here. Makers read this board.</p>
+        <ul class="wanted" id="wanted"></ul>
+        <p class="note" id="wanted-note"></p>
+      </section>
+    </div>
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">For makers</h2>
+      <ol>
+        <li><b>Your stall already exists.</b> Open <code>?u=your-github-name</code>. It lists your public repos by stars.</li>
+        <li><b>Add prices and listings.</b> Put a <code>makerstall.json</code> in your profile repo (<code>name/name</code>). The <a id="format" target="_blank" rel="noopener">format</a> is one small file.</li>
+        <li><b>Share the card.</b> Every stall has a picture of its numbers you can download and post.</li>
+      </ol>
+      <p class="note">Makerstall takes no money and keeps no accounts. "Get it" and "Support" go to the maker's own links.</p>
+    </section>
+  </section>
+
+  <section id="stall" hidden>
+    <div class="maker">
+      <img id="avatar" alt="" width="88" height="88">
+      <div class="maker-text">
+        <h1 id="maker-name"></h1>
+        <p id="maker-line"></p>
+        <div class="actions" id="maker-actions"></div>
+      </div>
+    </div>
+    <p class="note" id="stall-note"></p>
+    <figure class="card">
+      <canvas id="card" role="img" aria-label="The stall's numbers as a picture"></canvas>
+      <figcaption><button type="button" id="save-card">Download the card</button><button type="button" class="plain" id="copy-link">Copy the link</button><span id="copied" role="status"></span></figcaption>
+    </figure>
+    <div class="filters">
+      <label class="hidden" for="find">Find a project</label>
+      <input id="find" type="search" placeholder="Find a project">
+      <label class="hidden" for="show">Show</label>
+      <select id="show"></select>
+      <label class="hidden" for="sort">Order</label>
+      <select id="sort"><option value="popular">Most starred first</option><option value="newest">Newest work first</option></select>
+      <span class="count" id="count"></span>
+    </div>
+    <ul class="projects" id="projects"></ul>
+  </section>
+
+  <section id="message" hidden><h1 id="message-title"></h1><p id="message-text"></p><a href="./">Back to the start</a></section>
+</main>
+
+<footer>
+  <span>Makerstall <button type="button" class="link" id="versions-open">version history</button></span>
+  <span>Data comes live from GitHub. <a id="source" target="_blank" rel="noopener">Source code</a></span>
+</footer>
+
+<dialog id="versions" aria-labelledby="versions-title">
+  <div class="row-title"><h2 id="versions-title">Version history</h2><form method="dialog"><button class="plain">Close</button></form></div>
+  <div id="versions-list"></div>
+</dialog>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
