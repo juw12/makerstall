@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -47,7 +47,7 @@
     <section class="how" aria-labelledby="how-title">
       <h2 id="how-title">For makers</h2>
       <ol>
-        <li><b>Your stall already exists.</b> Open <code>?u=your-github-name</code>. It lists your public repos by stars.</li>
+        <li><b>Your stall already exists.</b> Open <code>?u=your-github-name</code>. It lists your public repos, most starred first.</li>
         <li><b>Add prices and listings.</b> Put a <code>makerstall.json</code> in your profile repo (<code>name/name</code>). The <a id="format" target="_blank" rel="noopener">format</a> is one small file.</li>
         <li><b>Share the card.</b> Every stall has a picture of its numbers you can download and post.</li>
       </ol>
@@ -75,7 +75,7 @@
       <label class="hidden" for="show">Show</label>
       <select id="show"></select>
       <label class="hidden" for="sort">Order</label>
-      <select id="sort"><option value="popular">Most starred first</option><option value="newest">Newest work first</option></select>
+      <select id="sort"><option value="popular">Products first, then most starred</option><option value="newest">Newest work first</option></select>
       <span class="count" id="count"></span>
     </div>
     <ul class="projects" id="projects"></ul>
@@ -93,6 +93,6 @@
   <div class="row-title"><h2 id="versions-title">Version history</h2><form method="dialog"><button class="plain">Close</button></form></div>
   <div id="versions-list"></div>
 </dialog>
-<script type="module" src="app.js?v=1"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>

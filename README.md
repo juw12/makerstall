@@ -71,16 +71,23 @@ Rules the page applies to this file, and to everything else it reads:
 - **No follows, comments or messages.** Those need a server and are not built.
 - **GitHub allows 60 lookups an hour per network** without signing in. One stall costs 3 to 5. When the limit is
   reached the page says when to retry and shows the last copy it saw (kept for one hour, and offline).
-- Stalls are ordered by stars. Private numbers (views, income) are not on a stall.
+- A stall shows what the maker offers first (a price or a listing), then the rest by stars. Private numbers
+  (views, income) are not on a stall.
 
 ## The four versions
 
-| Version | State |
+| Version | How to get it |
 |---|---|
-| iPhone | Works now: open the site in Safari, Share, **Add to Home Screen**. It then opens full screen. |
-| Android | Works now the same way from Chrome (**Install app**). No store build yet. |
-| Windows | Works now in Edge or Chrome (**Install**). No download file yet. |
-| Mac | Works now in Safari (**Add to Dock**) or Chrome. No download file yet. |
+| **iPhone** | Open the site in Safari, Share, **Add to Home Screen**. It then opens full screen, and works again offline with the last data. |
+| **Windows** | [Makerstall-Windows-Setup.cmd](https://github.com/juw12/makerstall/releases/latest/download/Makerstall-Windows-Setup.cmd): puts Makerstall in the Start menu and opens it in its own window. Remove it with `Makerstall-Windows-Setup.cmd /uninstall`. |
+| **Mac** | [Makerstall-macOS.zip](https://github.com/juw12/makerstall/releases/latest/download/Makerstall-macOS.zip): unzip, then open `Makerstall.app`. |
+| **Android** | No download yet. Until there is one: open the site in Chrome, menu, **Install app**. |
+
+The Windows and Mac downloads are small launchers, not installers of a program: they open the live site in a
+window of its own (Edge or Chrome in app mode), download nothing, and so always show the newest build. Windows
+may ask before running a downloaded script (*More info*, *Run anyway*). The Mac app is not signed: the first
+time, right-click it and choose **Open**. The Mac launcher has not been run on a Mac yet; the Windows one was
+run on Windows 11.
 
 The version history is inside the app (footer, *version history*) and in [CHANGELOG.md](CHANGELOG.md).
 
@@ -88,8 +95,9 @@ The version history is inside the app (footer, *version history*) and in [CHANGE
 
 ```
 python -m http.server 8765      # then open http://127.0.0.1:8765/
-node --test tests/              # 15 tests, including hostile text and links in a maker's file
+node --test tests/              # 16 tests, including hostile text and links in a maker's file
 python scripts/make_changelog.py --check
+python scripts/make_release.py   # the Windows and Mac files, into dist/
 ```
 
 No build step and no dependencies. `core.js` holds the logic (no page access, so node can test it), `app.js`

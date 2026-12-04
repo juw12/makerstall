@@ -1,6 +1,6 @@
 // Makerstall page. Data is shown with textContent only (see el()): nothing from GitHub or a maker's file is ever HTML.
-import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, buildStall, filterProjects, limitMessage, listingText, parseFunding, readBoard, safeUrl, validName } from "./core.js?v=1";
-import { drawCard } from "./card.js?v=1";
+import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, buildStall, filterProjects, limitMessage, listingText, parseFunding, readBoard, safeUrl, validName } from "./core.js?v=2";
+import { drawCard } from "./card.js?v=2";
 
 const API = "https://api.github.com";
 const RAW = "https://raw.githubusercontent.com";
