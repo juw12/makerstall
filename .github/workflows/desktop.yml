@@ -41,9 +41,13 @@ jobs:
           uname -m | tee -a out/mac-version.txt
 
       # Chrome on this machine was put there by an installer and has never been opened, so macOS would first ask
-      # about Chrome itself. On a person's Mac that question was answered the day they installed Chrome.
-      - name: Let the machine's own Chrome open
-        run: sudo xattr -dr com.apple.quarantine "/Applications/Google Chrome.app" || true
+      # about Chrome itself and Chrome would show its welcome box. On a person's Mac both happened the day they
+      # installed Chrome.
+      - name: Make the machine's own Chrome a used one
+        run: |
+          sudo xattr -dr com.apple.quarantine "/Applications/Google Chrome.app" || true
+          mkdir -p "$HOME/Library/Application Support/Google/Chrome"
+          touch "$HOME/Library/Application Support/Google/Chrome/First Run"
 
       - name: Open the app
         run: |
