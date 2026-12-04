@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BUILD, askLink, badgeMarkdown, buildStall, clean, filterProjects, limitMessage, listingText, normalizeMarket, parseFunding, priceOf, readBoard, safeUrl, shareLink, validName } from "../core.js";
+import { BUILD, askLink, badgeMarkdown, buildStall, clean, filterProjects, limitMessage, listingText, normalizeMarket, onTheFloor, parseFunding, priceOf, readBoard, safeUrl, shareLink, validName } from "../core.js";
 
 const read = (name) => readFileSync(new URL("../" + name, import.meta.url), "utf8");
 const repo = (name, extra = {}) => ({ name, description: `About ${name}`, stargazers_count: 0, forks_count: 0, language: "Python", pushed_at: "2026-11-01T00:00:00Z",
@@ -236,4 +236,16 @@ test("the look: fonts come from this site only, each one exists and is kept for 
   }
   assert.doesNotMatch(styles + read("index.html"), /fonts\.googleapis|fonts\.gstatic|@import/);
   for (const name of ["--card-back", "--card-text", "--card-accent", "--display", "--body"]) assert.ok(styles.includes(name + ":"), name);
+});
+
+test("a maker who is not in the directory can be told so", () => {
+  const board = readBoard([{ user: { login: "Ann" }, labels: [{ name: "maker" }] }], [{ login: "juw12", note: "" }]);
+  assert.equal(onTheFloor(board, "ann"), true);
+  assert.equal(onTheFloor(board, "JUW12"), true);
+  assert.equal(onTheFloor(board, "bob"), false);
+  assert.equal(onTheFloor(null, "bob"), false);
+  assert.equal(onTheFloor(board, ""), false);
+  const page = read("index.html");
+  assert.match(page, /id="claim" hidden/);
+  assert.match(read("app.js"), /claim-link/);
 });

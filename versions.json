@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "build": 5,
+      "date": "2026-12-04",
+      "title": "Your stall, on the start page",
+      "changes": [
+        "A stall that is not in the makers' directory yet says so in one line, with a link that adds it: one press on GitHub",
+        "An Android download: Makerstall.apk opens the site full screen"
+      ]
+    },
+    {
       "build": 4,
       "date": "2026-12-04",
       "title": "Pay what you want, a badge and link previews",
