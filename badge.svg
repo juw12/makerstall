@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="32" viewBox="0 0 212 32" role="img" aria-label="My stall on Makerstall">
+<title>My stall on Makerstall</title>
+<rect x="1" y="1" width="210" height="30" rx="3" fill="#f6efe2" stroke="#1f1a14" stroke-width="2"/>
+<g>
+<path d="M2 2h8v13a4 4 0 0 1-8 0z" fill="#b92c1a"/>
+<path d="M10 2h8v13a4 4 0 0 1-8 0z" fill="#fffaf0"/>
+<path d="M18 2h8v13a4 4 0 0 1-8 0z" fill="#b92c1a"/>
+<path d="M26 2h8v13a4 4 0 0 1-8 0z" fill="#fffaf0"/>
+<path d="M34 2h8v13a4 4 0 0 1-8 0z" fill="#b92c1a"/>
+<path d="M2 19.5h40" stroke="#1f1a14" stroke-width="1.5" fill="none" opacity=".18"/>
+<rect x="6" y="22" width="32" height="8" fill="#f2c230"/>
+<path d="M42 2v28" stroke="#1f1a14" stroke-width="2"/>
+</g>
+<text x="52" y="21" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="12" fill="#1f1a14">My stall on <tspan font-weight="700">Makerstall</tspan></text>
+</svg>

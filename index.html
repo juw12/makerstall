@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -38,7 +38,7 @@
         </form>
         <p class="note tries">Try <a href="?u=juw12">juw12</a> or <a href="?u=torvalds">torvalds</a>. Any GitHub name works.</p>
       </div>
-      <a class="sample" href="?u=juw12"><img src="icons/sample-card.png" alt="The numbers of juw12's stall as a picture: projects, free ones, and where they are listed" width="600" height="520"><span id="sample-note">juw12's stall as drawn on 4 Dec 2026. Open the live one.</span></a>
+      <a class="sample" href="?u=juw12"><img src="icons/sample-card.png" alt="The numbers of juw12's stall as a picture: projects, how many are free to use, how many have a price, and where they are listed" width="600" height="520"><span id="sample-note">juw12's stall as drawn on 4 Dec 2026. Open the live one.</span></a>
     </div>
     <div class="columns">
       <section aria-labelledby="makers-title">
@@ -58,9 +58,9 @@
       <ol>
         <li><b>Your stall already exists.</b> Open <code>?u=your-github-name</code>. It lists your public repos, most starred first.</li>
         <li><b>Add prices and listings.</b> Put a <code>makerstall.json</code> in your profile repo (<code>name/name</code>). The <a id="format" target="_blank" rel="noopener">format</a> is one small file.</li>
-        <li><b>Share the card.</b> Every stall has a picture of its numbers you can download and post.</li>
+        <li><b>Share it.</b> Every stall has a picture of its numbers to download and post, and a badge for your README that links back to it.</li>
       </ol>
-      <p class="note">Makerstall takes no money and keeps no accounts. "Get it" and "Support" go to the maker's own links.</p>
+      <p class="note">Makerstall takes no money and keeps no accounts. "Get it", "Pay the maker" and "Support" go to the maker's own links.</p>
     </section>
   </section>
 
@@ -78,7 +78,7 @@
       <p class="note" id="stall-note"></p>
       <figure class="card">
         <canvas id="card" role="img" aria-label="The stall's numbers as a picture"></canvas>
-        <figcaption><button type="button" id="save-card">Download the card</button><button type="button" class="plain" id="copy-link">Copy the link</button><span id="copied" role="status"></span></figcaption>
+        <figcaption><button type="button" id="save-card">Download the card</button><button type="button" class="plain" id="copy-link">Copy the link</button><button type="button" class="plain" id="copy-badge">Copy the badge</button><span id="copied" role="status"></span></figcaption>
       </figure>
     </aside>
     <div class="goods">
@@ -107,6 +107,6 @@
   <div class="row-title"><h2 id="versions-title">Version history</h2><form method="dialog"><button class="plain">Close</button></form></div>
   <div id="versions-list"></div>
 </dialog>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>
