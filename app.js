@@ -1,6 +1,6 @@
 // Makerstall page. Data is shown with textContent only (see el()): nothing from GitHub or a maker's file is ever HTML.
-import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, badgeMarkdown, buildStall, filterProjects, limitMessage, listingText, parseFunding, readBoard, safeUrl, shareLink, validName } from "./core.js?v=4";
-import { drawCard, readTheme } from "./card.js?v=4";
+import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, badgeMarkdown, buildStall, filterProjects, limitMessage, listingText, parseFunding, onTheFloor, readBoard, safeUrl, shareLink, validName } from "./core.js?v=5";
+import { drawCard, readTheme } from "./card.js?v=5";
 
 const API = "https://api.github.com";
 const RAW = "https://raw.githubusercontent.com";
@@ -173,6 +173,16 @@ async function openStall(login) {
   $("copy-badge").onclick = () => copy(badgeMarkdown(location.href, maker.login), "Badge copied. Paste it into your README.");
   renderProjects(maker.login, stall);
   show("stall");
+  offerPlace(maker.login);
+}
+
+// A maker who opens their own stall and is not in the directory yet gets one line that says how to join.
+async function offerPlace(login) {
+  $("claim").hidden = true;
+  let issues = [];
+  try { issues = (await saved("makerstall:board", () => github(`/repos/${HOME_REPO}/issues?state=open&per_page=100`))).data; } catch { return; }
+  const pinned = (await optional("makers.json", "json")) || [];
+  $("claim").hidden = onTheFloor(readBoard(issues, pinned), login);
 }
 
 async function openHome() {
@@ -215,6 +225,7 @@ function start() {
   $("source").href = `https://github.com/${HOME_REPO}`;
   $("format").href = `https://github.com/${HOME_REPO}#your-own-prices-and-listings`;
   $("join").href = `https://github.com/${HOME_REPO}/issues/new?template=join.yml`;
+  $("claim-link").href = $("join").href;
   $("post").href = `https://github.com/${HOME_REPO}/issues/new?template=wanted.yml`;
   $("versions-open").onclick = openVersions;
   for (const [form, field] of [["lookup", "who"], ["lookup-home", "who-home"]]) $(form).onsubmit = (event) => {

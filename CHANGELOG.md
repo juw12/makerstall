@@ -2,6 +2,11 @@
 
 Made from `versions.json` by `scripts/make_changelog.py`. Do not edit by hand.
 
+## Build 5 (2026-12-04): Your stall, on the start page
+
+- A stall that is not in the makers' directory yet says so in one line, with a link that adds it: one press on GitHub
+- An Android download: Makerstall.apk opens the site full screen
+
 ## Build 4 (2026-12-04): Pay what you want, a badge and link previews
 
 - A price such as "$5 or free" or "Pay what you want" is understood: the project stays free to open, and "Pay the maker" goes to the maker's own pay link

@@ -2,7 +2,7 @@
 // Every text that comes from GitHub or from a maker's file is untrusted: it is cut to length here and only ever
 // shown as text by app.js. Every link must pass safeUrl().
 
-export const BUILD = 4;
+export const BUILD = 5;
 export const HOME_REPO = "juw12/makerstall";
 export const MARKET_FILE = "makerstall.json";
 
@@ -219,6 +219,12 @@ export function readBoard(issues, pinned = []) {
     }
   }
   return { makers: makers.slice(0, 200), wanted: wanted.filter((entry) => entry.title && entry.url).slice(0, 50) };
+}
+
+// Is this maker in the directory on the start page? `board` is what readBoard() returned.
+export function onTheFloor(board, login) {
+  const name = String(login || "").toLowerCase();
+  return Boolean(name) && ((board && board.makers) || []).some((maker) => String(maker.login).toLowerCase() === name);
 }
 
 export function limitMessage(status, resetSeconds, now = Date.now()) {
