@@ -1,0 +1,11 @@
+#!/bin/bash
+# Makerstall for Mac: opens Makerstall in its own window (no tabs, no address bar).
+# It downloads nothing. With Chrome, Edge or Brave installed the window is theirs in app mode;
+# without them Makerstall opens in your usual browser.
+URL="https://juw12.github.io/makerstall/"
+for BROWSER in "Google Chrome" "Microsoft Edge" "Brave Browser" "Chromium"; do
+  if [ -d "/Applications/$BROWSER.app" ] || [ -d "$HOME/Applications/$BROWSER.app" ]; then
+    exec /usr/bin/open -na "$BROWSER" --args --app="$URL"
+  fi
+done
+exec /usr/bin/open "$URL"

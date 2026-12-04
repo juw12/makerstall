@@ -79,6 +79,13 @@ test("a stall: totals are sums, forks of other people's work are left out, the m
   assert.equal(listingText({ site: "TinyLaunch", status: "scheduled", date: "", url: "" }), "TinyLaunch · scheduled · no link yet");
 });
 
+test("what the maker offers comes before plain repos, however many stars those have", () => {
+  const repos = [repo("famous", { stargazers_count: 900 }), repo("shop-item"), repo("listed-item", { stargazers_count: 1 })];
+  const market = { projects: { "shop-item": { price: "USD 5" }, "listed-item": { listings: [{ site: "Product Hunt", status: "live" }] } } };
+  assert.deepEqual(buildStall(USER, repos, market, []).projects.map((project) => project.repo), ["listed-item", "shop-item", "famous"]);
+  assert.deepEqual(buildStall(USER, repos, null, []).projects.map((project) => project.repo), ["famous", "listed-item", "shop-item"]);
+});
+
 test("a maker with no file still gets a full stall", () => {
   const stall = buildStall(USER, [repo("one", { stargazers_count: 2 })], null, []);
   assert.equal(stall.hasMarket, false);

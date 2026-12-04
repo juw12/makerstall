@@ -35,7 +35,7 @@ main { max-width: 68rem; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3rem) clam
 .row-title { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .5rem; margin-bottom: .75rem; }
 .note, small, .count { color: var(--muted); font-size: .92rem; }
 ul { list-style: none; margin: 0; padding: 0; }
-.makers { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .5rem; }
+.makers { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: .5rem; }
 .makers a { display: flex; gap: .75rem; align-items: center; padding: .5rem; border-radius: 10px; color: var(--text); text-decoration: none; }
 .makers a:hover { background: var(--panel); }
 .makers img { border-radius: 50%; background: var(--panel); flex: none; }

@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "build": 2,
+      "date": "2026-12-04",
+      "title": "Products first",
+      "changes": [
+        "A stall now shows what the maker offers (anything with a price or a listing) before plain repos",
+        "A listing that has no link says \"no link yet\", so you know it cannot be checked",
+        "Makers on the start page get a full-width row, so their line no longer wraps into a narrow column",
+        "Downloads for Windows (Start menu entry, own window) and Mac (an app that opens Makerstall in its own window)"
+      ]
+    },
+    {
       "build": 1,
       "date": "2026-12-04",
       "title": "First stall",

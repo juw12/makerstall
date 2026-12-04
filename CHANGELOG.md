@@ -2,6 +2,13 @@
 
 Made from `versions.json` by `scripts/make_changelog.py`. Do not edit by hand.
 
+## Build 2 (2026-12-04): Products first
+
+- A stall now shows what the maker offers (anything with a price or a listing) before plain repos
+- A listing that has no link says "no link yet", so you know it cannot be checked
+- Makers on the start page get a full-width row, so their line no longer wraps into a narrow column
+- Downloads for Windows (Start menu entry, own window) and Mac (an app that opens Makerstall in its own window)
+
 ## Build 1 (2026-12-04): First stall
 
 - A stall for any GitHub name: public projects by stars, with price, live page, code and a way to ask the maker

@@ -2,7 +2,7 @@
 // Every text that comes from GitHub or from a maker's file is untrusted: it is cut to length here and only ever
 // shown as text by app.js. Every link must pass safeUrl().
 
-export const BUILD = 1;
+export const BUILD = 2;
 export const HOME_REPO = "juw12/makerstall";
 export const MARKET_FILE = "makerstall.json";
 
@@ -129,7 +129,9 @@ export function buildStall(user, repos, marketRaw, funding = []) {
       price: priceOf(extra.price), listings: extra.listings || [], issues: Boolean(repo.has_issues) && !repo.archived,
     };
   });
-  projects.sort((a, b) => rank(b) - rank(a) || a.name.localeCompare(b.name));
+  // What the maker put on the counter (a price or a listing) comes before plain repos; stars decide inside each group.
+  const offered = (project) => (project.price.kind !== "unset" || project.listings.length > 0 ? 1 : 0);
+  projects.sort((a, b) => offered(b) - offered(a) || rank(b) - rank(a) || a.name.localeCompare(b.name));
   const sites = {};
   for (const project of projects) for (const entry of project.listings) sites[entry.site] = (sites[entry.site] || 0) + 1;
   const count = (test) => projects.filter(test).length;
