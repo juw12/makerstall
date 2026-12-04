@@ -1,6 +1,6 @@
 // Makerstall page. Data is shown with textContent only (see el()): nothing from GitHub or a maker's file is ever HTML.
-import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, buildStall, filterProjects, limitMessage, listingText, parseFunding, readBoard, safeUrl, validName } from "./core.js?v=3";
-import { drawCard, readTheme } from "./card.js?v=3";
+import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, badgeMarkdown, buildStall, filterProjects, limitMessage, listingText, parseFunding, readBoard, safeUrl, shareLink, validName } from "./core.js?v=4";
+import { drawCard, readTheme } from "./card.js?v=4";
 
 const API = "https://api.github.com";
 const RAW = "https://raw.githubusercontent.com";
@@ -98,9 +98,13 @@ function projectItem(login, project) {
   const listings = project.listings.length ? el("ul", { class: "listings" }, project.listings.map((entry) =>
     el("li", {}, [entry.url ? el("a", { href: entry.url, text: listingText(entry) }) : el("span", { text: listingText(entry) })]))) : null;
   const ask = askLink(login, project);
+  // "$5 or free": opening it is the main thing and paying is the buyer's choice, so the pay link is the quiet button.
+  const choice = project.price.kind === "choice";
+  const sold = project.buy && !choice;
   const actions = el("div", { class: "actions" }, [
-    project.buy && el("a", { class: "button", href: project.buy, text: project.price.kind === "paid" ? `Get it · ${project.price.label}` : "Get it" }),
-    project.page && el("a", { class: project.buy ? "button plain" : "button", href: project.page, text: "Open" }),
+    sold && el("a", { class: "button", href: project.buy, text: project.price.kind === "paid" ? `Get it · ${project.price.label}` : "Get it" }),
+    project.page && el("a", { class: sold ? "button plain" : "button", href: project.page, text: "Open" }),
+    project.buy && choice && el("a", { class: "button plain", href: project.buy, text: "Pay the maker" }),
     project.code && el("a", { class: "button plain", href: project.code, text: "Code" }),
     ask && el("a", { class: "button plain", href: ask, text: "Ask the maker" }),
   ]);
@@ -161,9 +165,12 @@ async function openStall(login) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   });
-  $("copy-link").onclick = async () => {
-    try { await navigator.clipboard.writeText(location.href); $("copied").textContent = "Link copied."; } catch { $("copied").textContent = location.href; }
+  const copy = async (words, done) => {
+    try { await navigator.clipboard.writeText(words); $("copied").textContent = done; } catch { $("copied").textContent = words; }
   };
+  const shared = (await optional("s/index.json", "json")) || [];
+  $("copy-link").onclick = () => copy(shareLink(location.href, maker.login, shared), "Link copied.");
+  $("copy-badge").onclick = () => copy(badgeMarkdown(location.href, maker.login), "Badge copied. Paste it into your README.");
   renderProjects(maker.login, stall);
   show("stall");
 }

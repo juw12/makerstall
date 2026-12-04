@@ -2,7 +2,7 @@
 // Every text that comes from GitHub or from a maker's file is untrusted: it is cut to length here and only ever
 // shown as text by app.js. Every link must pass safeUrl().
 
-export const BUILD = 3;
+export const BUILD = 4;
 export const HOME_REPO = "juw12/makerstall";
 export const MARKET_FILE = "makerstall.json";
 
@@ -104,13 +104,18 @@ export function normalizeMarket(raw) {
   return market;
 }
 
-// "free", "Free", "$0" -> free; any other text -> paid; nothing -> not set. The maker's own words are kept as the label.
+// "free", "Free", "$0" -> free; "$5 or free", "pay what you want" -> choice (free to use, paying is up to the buyer);
+// any other text -> paid; nothing -> not set. The maker's own words are kept as the label.
+const CHOICE = /\bor free\b|\bpay what you (want|like|can)\b|\bname your (own )?price\b/i;
 export function priceOf(text) {
   const label = clean(text, 40);
   if (!label) return { kind: "unset", label: "Price not set" };
   if (/^(free|gratis|\$?0(\.0+)?|open source)$/i.test(label)) return { kind: "free", label: "Free" };
-  return { kind: "paid", label };
+  return { kind: CHOICE.test(label) ? "choice" : "paid", label };
 }
+// A "choice" project is on both shelves: it costs nothing to use, and it shows a price.
+export const isFree = (project) => project.price.kind === "free" || project.price.kind === "choice";
+export const hasPrice = (project) => project.price.kind === "paid" || project.price.kind === "choice";
 
 export const rank = (project) => project.stars * 1000 + project.forks * 100 + (Date.parse(project.pushed) || 0) / 1e11;
 
@@ -145,18 +150,18 @@ export function buildStall(user, repos, marketRaw, funding = []) {
     totals: {
       projects: projects.length, stars: projects.reduce((sum, project) => sum + project.stars, 0),
       forks: projects.reduce((sum, project) => sum + project.forks, 0),
-      free: count((project) => project.price.kind === "free"), paid: count((project) => project.price.kind === "paid"),
+      free: count(isFree), paid: count(hasPrice),
       live: count((project) => project.page), listed: count((project) => project.listings.length),
       sites: Object.entries(sites).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4).map(([site, projectsListed]) => ({ site, count: projectsListed })),
     },
   };
 }
 
-export const SHOWS = { all: "All projects", priced: "Has a price", free: "Free", live: "Has a live page", listed: "Listed on a marketplace" };
+export const SHOWS = { all: "All projects", priced: "Has a price", free: "Free to use", live: "Has a live page", listed: "Listed on a marketplace" };
 
 export function filterProjects(projects, { query = "", show = "all", sort = "popular" } = {}) {
   const words = clean(query, 80).toLowerCase().split(" ").filter(Boolean);
-  const tests = { all: () => true, priced: (p) => p.price.kind === "paid", free: (p) => p.price.kind === "free", live: (p) => Boolean(p.page), listed: (p) => p.listings.length > 0 };
+  const tests = { all: () => true, priced: hasPrice, free: isFree, live: (p) => Boolean(p.page), listed: (p) => p.listings.length > 0 };
   const kept = projects.filter(tests[show] || tests.all).filter((project) => {
     const hay = `${project.name} ${project.repo} ${project.tagline} ${project.language}`.toLowerCase();
     return words.every((word) => hay.includes(word));
@@ -177,6 +182,19 @@ export function askLink(login, project) {
   const title = `Question about ${project.name}`;
   const body = "Hello, I found this project on Makerstall and have a question:\n\n";
   return `https://github.com/${login}/${encodeURIComponent(project.repo)}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+
+// One line of Markdown for a maker's README: a small picture that links to the stall.
+export function badgeMarkdown(base, login) {
+  return validName(login) ? `[![My stall on Makerstall](${new URL("badge.svg", base).href})](${new URL(`?u=${login}`, base).href})` : "";
+}
+
+// The link to post. Makers in s/index.json have a page of their own there, so a chat or a social site shows the stall's picture.
+export function shareLink(base, login, shared = []) {
+  if (!validName(login)) return "";
+  const name = login.toLowerCase();
+  const listed = Array.isArray(shared) && shared.some((entry) => typeof entry === "string" && entry.toLowerCase() === name);
+  return new URL(listed ? `s/${name}/` : `?u=${login}`, base).href;
 }
 
 // The directory and the wanted board are the open issues of the Makerstall repo. A maker is listed under the

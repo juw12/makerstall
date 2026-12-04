@@ -12,6 +12,8 @@ Live: **https://juw12.github.io/makerstall/** · example stall: https://juw12.gi
 - Open a stall with `?u=<github-name>`, or type the name in the box. No account, nothing to install.
 - Each project shows its price, a **Get it** or **Open** button, the code, and **Ask the maker** (opens an issue
   on that project, only where the maker allows issues).
+- A price such as **$5 or free** means pay what you want: **Open** works without paying, and **Pay the maker**
+  goes to the maker's own pay link. Makerstall is not part of that payment.
 - Find a project by word, show only free or priced ones, order by stars or by newest work.
 - Looking for a tool nobody has listed? **Post a request** on the wanted board. Makers read it.
 
@@ -21,8 +23,18 @@ Live: **https://juw12.github.io/makerstall/** · example stall: https://juw12.gi
    public repos by stars, with the support links from your GitHub funding file.
 2. **Add prices and listings** with one file (next section).
 3. **Share the card.** Every stall draws its numbers as a picture you can download and post.
-4. **List yourself** on the start page: press *List yourself*. The directory shows the GitHub name that opened
-   the request, so nobody can list somebody else.
+4. **Put the badge in your README.** *Copy the badge* on your stall gives you this line (with your name):
+
+   ```markdown
+   [![My stall on Makerstall](https://juw12.github.io/makerstall/badge.svg)](https://juw12.github.io/makerstall/?u=your-github-name)
+   ```
+
+   ![My stall on Makerstall](badge.svg)
+5. **List yourself** on the start page: press *List yourself*. The directory shows the GitHub name that opened
+   the request, so nobody can list somebody else. A listed maker also gets a link of the form
+   `https://juw12.github.io/makerstall/s/your-github-name/`: posted in a chat or on a social site it shows the
+   stall's picture, then opens the stall. These pages are made by hand with `scripts/make_share.py` when a maker
+   is added, so the picture shows the numbers of the day it was made (the date is on it).
 
 ## Your own prices and listings
 
@@ -61,6 +73,11 @@ Rules the page applies to this file, and to everything else it reads:
 - Text is cut to a fixed length and shown as plain text only.
 - A listing with no `url` is marked "no link yet", so a reader knows it cannot be checked. A project with no
   `price` shows "Price not set". Nothing is filled in for you.
+- `price` is your own words. `free` (or `$0`) is shown as Free. A price that contains "or free", "pay what you
+  want" or "name your price" (for example `"$5 or free"`) is pay what you want: the project counts as free to
+  use and as priced, **Open** stays the main button, and `buy` becomes **Pay the maker**. A one-time GitHub
+  Sponsors link works well there: `https://github.com/sponsors/your-name/sponsorships?frequency=one-time&amount=5`.
+  Any other text is a fixed price, and `buy` becomes **Get it**.
 - Dates are `YYYY-MM-DD`.
 
 ## The look
@@ -71,7 +88,8 @@ and Karla, served from [`fonts/`](fonts/) under the SIL Open Font License.
 
 ## What it does not do
 
-- **No payments.** Makerstall never handles money. "Get it" and "Support" open the maker's own links.
+- **No payments.** Makerstall never handles money. "Get it", "Pay the maker" and "Support" open the maker's own
+  links.
 - **No accounts, no server.** The page reads GitHub's public data in your browser. The directory and the wanted
   board are GitHub issues of this repo, so posting to them needs a GitHub account.
 - **No follows, comments or messages.** Those need a server and are not built.
@@ -101,15 +119,17 @@ The version history is inside the app (footer, *version history*) and in [CHANGE
 
 ```
 python -m http.server 8765      # then open http://127.0.0.1:8765/
-node --test tests/              # 16 tests, including hostile text and links in a maker's file
+node --test tests/              # 19 tests, including hostile text and links in a maker's file
 python scripts/make_changelog.py --check
 python scripts/make_release.py   # the Windows and Mac files, into dist/
+python scripts/make_share.py juw12   # a listed maker's link-preview page in s/ (needs playwright and pillow)
 ```
 
 No build step and no dependencies. `core.js` holds the logic (no page access, so node can test it), `app.js`
 draws the page, `card.js` draws the picture, `sw.js` keeps the offline copy.
 
 `makers/juw12.json` is written by a script on the author's PC from his launch records; it passes the same
-checks as anybody's file.
+checks as anybody's file. His prices are suggestions ("$3 or free", "$5 or free", "$9 or free"): every
+project is free to use, and the pay link is a one-time GitHub Sponsors payment.
 
 Security: [SECURITY.md](SECURITY.md). Licence: [MIT](LICENSE).

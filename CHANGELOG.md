@@ -2,6 +2,14 @@
 
 Made from `versions.json` by `scripts/make_changelog.py`. Do not edit by hand.
 
+## Build 4 (2026-12-04): Pay what you want, a badge and link previews
+
+- A price such as "$5 or free" or "Pay what you want" is understood: the project stays free to open, and "Pay the maker" goes to the maker's own pay link
+- Those projects are counted both as free to use and as having a price, on the buttons and on the picture
+- Copy the badge: one line for your README that shows a small Makerstall sign and links to your stall
+- Copy the link gives listed makers a link that shows the stall's picture when it is posted in a chat or on a social site
+- The picture now says "free to use" where it said "free"
+
 ## Build 3 (2026-12-04): Market stall look
 
 - A new look: paper, ink and a striped awning, with two typefaces of its own in place of the system font

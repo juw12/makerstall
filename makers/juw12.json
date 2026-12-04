@@ -14,7 +14,7 @@
   "batam-uncle-says": {
    "name": "Batam Uncle Says",
    "tagline": "Batam day trips from Singapore, planned around your ferry",
-   "price": "Free",
+   "price": "$3 or free",
    "url": "https://juw12.github.io/batam-uncle-says/",
    "listings": [
     {
@@ -23,12 +23,13 @@
      "date": "2027-08-30",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=3"
   },
   "bilas": {
    "name": "Bilas",
    "tagline": "A quiet first-person 3D coin laundry with live ASMR sound",
-   "price": "Free",
+   "price": "$3 or free",
    "url": "https://juw12.github.io/bilas/",
    "listings": [
     {
@@ -43,12 +44,13 @@
      "date": "2027-03-22",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=3"
   },
   "buddy": {
    "name": "Buddy",
    "tagline": "An AI pointer next to your mouse that shows where to click",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/buddy/",
    "listings": [
     {
@@ -63,12 +65,13 @@
      "date": "2027-02-22",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "cairn": {
    "name": "Cairn",
    "tagline": "A second brain that lives in your Git repo as Markdown",
-   "price": "Free",
+   "price": "$9 or free",
    "url": "https://juw12.github.io/cairn/",
    "listings": [
     {
@@ -89,12 +92,13 @@
      "date": "",
      "url": "https://peerpush.com/p/cairn-42ab7421"
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=9"
   },
   "earlystar": {
    "name": "EarlyStar",
    "tagline": "Find GitHub repos before they trend",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/earlystar/",
    "listings": [
     {
@@ -109,12 +113,13 @@
      "date": "2027-02-15",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "gate": {
    "name": "gate",
    "tagline": "A merge gate for code written by AI agents",
-   "price": "Free",
+   "price": "$9 or free",
    "url": "https://juw12.github.io/gate/",
    "listings": [
     {
@@ -129,12 +134,13 @@
      "date": "2027-02-01",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=9"
   },
   "goalie": {
    "name": "Goalie",
    "tagline": "Check AI agent skills and MCP servers before you trust them",
-   "price": "Free",
+   "price": "$9 or free",
    "url": "https://juw12.github.io/goalie/",
    "listings": [
     {
@@ -155,12 +161,13 @@
      "date": "",
      "url": "https://peerpush.com/p/goalie-1c173c4b"
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=9"
   },
   "hoki": {
    "name": "Hoki",
    "tagline": "A calm waving lucky cat for your phone and Windows desktop",
-   "price": "Free",
+   "price": "$3 or free",
    "url": "https://juw12.github.io/hoki/",
    "listings": [
     {
@@ -175,12 +182,13 @@
      "date": "2027-05-03",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=3"
   },
   "inti": {
    "name": "Inti",
    "tagline": "A small Rust microkernel OS you can break in the browser",
-   "price": "Free",
+   "price": "$9 or free",
    "url": "https://juw12.github.io/inti/",
    "listings": [
     {
@@ -189,12 +197,13 @@
      "date": "2027-09-13",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=9"
   },
   "jepret": {
    "name": "Jepret",
    "tagline": "Photos in, stock upload files out, all in your browser",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/jepret/",
    "listings": [
     {
@@ -203,12 +212,13 @@
      "date": "2027-07-05",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "kemudi": {
    "name": "Kemudi",
    "tagline": "Steering knobs for a local language model, each measured",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/p/kemudi/",
    "listings": [
     {
@@ -223,12 +233,13 @@
      "date": "2027-03-29",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "kilat": {
    "name": "Kilat",
    "tagline": "A small language for engineering maths with checked units",
-   "price": "Free",
+   "price": "$9 or free",
    "url": "https://juw12.github.io/kilat/",
    "listings": [
     {
@@ -243,12 +254,13 @@
      "date": "2027-05-17",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=9"
   },
   "lahap": {
    "name": "Lahap",
    "tagline": "Snap a meal, see protein and calories against your goal",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/lahap/",
    "listings": [
     {
@@ -257,12 +269,13 @@
      "date": "2027-08-16",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "lineup": {
    "name": "Lineup",
    "tagline": "Six OpenCode agents that pick their own models by test",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/lineup/",
    "listings": [
     {
@@ -277,12 +290,13 @@
      "date": "2027-03-08",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "makerstall": {
    "name": "Makerstall",
    "tagline": "Every maker's projects, prices and listings on one page",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/makerstall/",
    "listings": [
     {
@@ -291,12 +305,13 @@
      "date": "2027-09-27",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "meetline": {
    "name": "Meetline",
    "tagline": "Find the fairest place for 2 to 8 people to meet",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/meetline/",
    "listings": [
     {
@@ -305,12 +320,13 @@
      "date": "2027-08-02",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "mise": {
    "name": "Mise",
    "tagline": "A quiet kitchen game with sound synthesised live",
-   "price": "Free",
+   "price": "$3 or free",
    "url": "https://juw12.github.io/mise/",
    "listings": [
     {
@@ -325,12 +341,13 @@
      "date": "2027-04-19",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=3"
   },
   "mlbb-blame": {
    "name": "Who Threw?",
    "tagline": "Settle who threw your Mobile Legends match, with the maths",
-   "price": "Free",
+   "price": "$3 or free",
    "url": "https://juw12.github.io/mlbb-blame/",
    "listings": [
     {
@@ -345,12 +362,13 @@
      "date": "2027-05-31",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=3"
   },
   "morrow": {
    "name": "Morrow",
    "tagline": "Curated news, a stock desk and a portfolio with alerts",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/morrow/",
    "listings": [
     {
@@ -359,12 +377,13 @@
      "date": "2027-08-23",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "neon-coast": {
    "name": "Neon Coast",
    "tagline": "A 3D city sandbox with cars, jobs and chases, in a browser",
-   "price": "Free",
+   "price": "$3 or free",
    "url": "https://juw12.github.io/neon-coast/",
    "listings": [
     {
@@ -379,12 +398,13 @@
      "date": "2027-03-15",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=3"
   },
   "nongkrong": {
    "name": "Nongkrong",
    "tagline": "Sit at a table in a 3D cafe; only your table hears you",
-   "price": "Free",
+   "price": "$3 or free",
    "url": "https://juw12.github.io/nongkrong/",
    "listings": [
     {
@@ -399,12 +419,13 @@
      "date": "2027-05-24",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=3"
   },
   "nudge": {
    "name": "Nudge",
    "tagline": "See which friends you have been leaving on read",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/nudge/",
    "listings": [
     {
@@ -413,12 +434,13 @@
      "date": "2027-07-26",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "peakwise": {
    "name": "Peakwise",
    "tagline": "Does a battery pay back for a Taiwan factory? A 60 s check",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/peakwise/",
    "listings": [
     {
@@ -427,12 +449,13 @@
      "date": "2027-09-06",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "precedent": {
    "name": "precedent",
    "tagline": "Stops AI coding agents giving up or claiming done unchecked",
-   "price": "Free",
+   "price": "$9 or free",
    "url": "https://juw12.github.io/p/precedent/",
    "listings": [
     {
@@ -453,12 +476,13 @@
      "date": "",
      "url": "https://peerpush.com/p/precedent-eec0f59e"
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=9"
   },
   "retrace": {
    "name": "Retrace",
    "tagline": "Find the AI, model and prompt behind an image or text",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/retrace/",
    "listings": [
     {
@@ -473,12 +497,13 @@
      "date": "2027-04-05",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "riak": {
    "name": "Riak",
    "tagline": "A cozy aquarium you look after a few minutes a day",
-   "price": "Free",
+   "price": "$3 or free",
    "url": "https://juw12.github.io/riak/",
    "listings": [
     {
@@ -493,12 +518,13 @@
      "date": "2027-01-25",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=3"
   },
   "ruang": {
    "name": "Ruang",
    "tagline": "Room photos to a priced 3D plan you can re-style",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/ruang/",
    "listings": [
     {
@@ -507,12 +533,13 @@
      "date": "2027-07-12",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "scentvec": {
    "name": "scentvec",
    "tagline": "Find similar perfumes from their notes, or blend two",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/scentvec/",
    "listings": [
     {
@@ -521,12 +548,13 @@
      "date": "2027-06-28",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "skillmouse": {
    "name": "SkillMouse",
    "tagline": "Run agent skills on any model, from your mouse",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/skillmouse/",
    "listings": [
     {
@@ -541,12 +569,13 @@
      "date": "2027-03-01",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "spry": {
    "name": "Spry",
    "tagline": "Keeps an old computer quick by holding back background apps",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/p/spry/",
    "listings": [
     {
@@ -561,12 +590,13 @@
      "date": "2027-06-07",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "steward": {
    "name": "Steward",
    "tagline": "Keeps your customer-facing AI chatbot on its job",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/steward/",
    "listings": [
     {
@@ -581,12 +611,13 @@
      "date": "2027-04-12",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "tagalong": {
    "name": "Tagalong",
    "tagline": "Plan a group trip: vote, build the days, split the bills",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/tagalong/",
    "listings": [
     {
@@ -595,12 +626,13 @@
      "date": "2027-07-19",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "talos": {
    "name": "Talos",
    "tagline": "The AI coding agent that says how it checked its own work",
-   "price": "Free",
+   "price": "$9 or free",
    "url": "https://juw12.github.io/talos/",
    "listings": [
     {
@@ -621,12 +653,13 @@
      "date": "",
      "url": "https://peerpush.com/p/talos-b231e232"
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=9"
   },
   "teduh": {
    "name": "Teduh",
    "tagline": "A cozy solarpunk life sim on floating islands, in a browser",
-   "price": "Free",
+   "price": "$3 or free",
    "url": "https://juw12.github.io/teduh/",
    "listings": [
     {
@@ -641,12 +674,13 @@
      "date": "2027-02-08",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=3"
   },
   "telisik": {
    "name": "Telisik",
    "tagline": "Search 23 public libraries at once, quoted word for word",
-   "price": "Free",
+   "price": "$9 or free",
    "url": "https://juw12.github.io/telisik/",
    "listings": [
     {
@@ -661,12 +695,13 @@
      "date": "2027-04-26",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=9"
   },
   "titip": {
    "name": "Titip",
    "tagline": "Your Outlook desktop mail on your phone, served by your PC",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/p/titip/",
    "listings": [
     {
@@ -675,12 +710,13 @@
      "date": "2027-06-14",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "tolstack": {
    "name": "tolstack",
    "tagline": "Tolerance stack-up from a STEP assembly, straight to Excel",
-   "price": "Free",
+   "price": "$9 or free",
    "url": "https://juw12.github.io/tolstack/",
    "listings": [
     {
@@ -695,12 +731,13 @@
      "date": "2027-05-10",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=9"
   },
   "vector-relay": {
    "name": "Vector Relay",
    "tagline": "See the AI chats on your PC from your phone and reply",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/p/vector-relay/",
    "listings": [
     {
@@ -709,12 +746,13 @@
      "date": "2027-06-21",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   },
   "vow": {
    "name": "Vow",
    "tagline": "Stake a promise; a witness signs your check-ins",
-   "price": "Free",
+   "price": "$5 or free",
    "url": "https://juw12.github.io/vow/",
    "listings": [
     {
@@ -723,7 +761,8 @@
      "date": "2027-08-09",
      "url": ""
     }
-   ]
+   ],
+   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
   }
  }
 }

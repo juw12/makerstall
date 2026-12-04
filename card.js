@@ -129,7 +129,7 @@ export function drawCard(canvas, stall, dateText, theme = FALLBACK) {
   write(context, `@${stall.maker.login} · ${dateText}`, MARGIN, top + 48, 28, theme.muted, { face: theme.body, max: WIDTH - 2 * MARGIN });
 
   const totals = stall.totals;
-  const values = [[totals.projects, "projects"], [totals.free, "free"], [totals.paid, "with a price"], [totals.live, "with a live page"]];
+  const values = [[totals.projects, "projects"], [totals.free, "free to use"], [totals.paid, "with a price"], [totals.live, "with a live page"]];
   const gap = 22, width = (WIDTH - 2 * MARGIN - gap * (values.length - 1)) / values.length;
   values.forEach(([figure, label], index) => tile(context, theme, MARGIN + index * (width + gap), tilesTop, width, tileHeight, figure, label));
   const plural = (count, word) => `${Number(count).toLocaleString("en-US")} ${word}${Number(count) === 1 ? "" : "s"}`;

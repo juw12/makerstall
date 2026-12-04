@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BUILD, askLink, buildStall, clean, filterProjects, limitMessage, listingText, normalizeMarket, parseFunding, priceOf, readBoard, safeUrl, validName } from "../core.js";
+import { BUILD, askLink, badgeMarkdown, buildStall, clean, filterProjects, limitMessage, listingText, normalizeMarket, parseFunding, priceOf, readBoard, safeUrl, shareLink, validName } from "../core.js";
 
 const read = (name) => readFileSync(new URL("../" + name, import.meta.url), "utf8");
 const repo = (name, extra = {}) => ({ name, description: `About ${name}`, stargazers_count: 0, forks_count: 0, language: "Python", pushed_at: "2026-11-01T00:00:00Z",
@@ -99,6 +99,49 @@ test("prices keep the maker's words", () => {
   assert.equal(priceOf("$0").kind, "free");
   assert.deepEqual(priceOf("Rp 25.000 / month"), { kind: "paid", label: "Rp 25.000 / month" });
   assert.equal(priceOf("").kind, "unset");
+  for (const words of ["$5 or free", "USD 9 or Free", "Pay what you want", "pay what you like, from $2", "Name your price"]) assert.deepEqual(priceOf(words), { kind: "choice", label: words });
+  for (const words of ["$5", "Free trial, then $9", "Freemium", "$5 for freelancers"]) assert.equal(priceOf(words).kind, "paid", words);
+});
+
+test("a price the buyer may skip: free to use and priced at once, and paying never replaces opening", () => {
+  const repos = [repo("tool", { homepage: "https://tool.example.org" }), repo("sold", { homepage: "https://sold.example.org" }), repo("gift")];
+  const stall = buildStall(USER, repos, { projects: {
+    tool: { price: "$5 or free", buy: "https://github.com/sponsors/ann/sponsorships?frequency=one-time&amount=5" },
+    sold: { price: "$12", buy: "https://pay.example.org/sold" }, gift: { price: "free" } } });
+  assert.equal(stall.totals.free, 2, "the free one and the pay-what-you-want one");
+  assert.equal(stall.totals.paid, 2, "the sold one and the pay-what-you-want one");
+  assert.deepEqual(filterProjects(stall.projects, { show: "free" }).map((p) => p.repo).sort(), ["gift", "tool"]);
+  assert.deepEqual(filterProjects(stall.projects, { show: "priced" }).map((p) => p.repo).sort(), ["sold", "tool"]);
+  const page = read("app.js");
+  assert.match(page, /const sold = project\.buy && !choice;/);
+  assert.match(page, /class: sold \? "button plain" : "button", href: project\.page, text: "Open"/, "Open stays the main button unless the project is sold");
+  assert.match(page, /project\.buy && choice && el\("a", \{ class: "button plain", href: project\.buy, text: "Pay the maker" \}\)/);
+});
+
+test("the badge and the link to post", () => {
+  const base = "https://juw12.github.io/makerstall/?u=Ann&x=1#top";
+  assert.equal(badgeMarkdown(base, "Ann"), "[![My stall on Makerstall](https://juw12.github.io/makerstall/badge.svg)](https://juw12.github.io/makerstall/?u=Ann)");
+  assert.equal(badgeMarkdown(base, "ann)](https://evil.example"), "", "only a real GitHub name gets into the Markdown");
+  assert.equal(shareLink(base, "Ann", ["ann"]), "https://juw12.github.io/makerstall/s/ann/");
+  assert.equal(shareLink(base, "Ann", []), "https://juw12.github.io/makerstall/?u=Ann");
+  assert.equal(shareLink(base, "Ann", "ann"), "https://juw12.github.io/makerstall/?u=Ann", "a broken list is no list");
+  assert.equal(shareLink(base, "../x", ["../x"]), "");
+  const badge = read("badge.svg");
+  assert.ok(badge.length < 4000 && badge.includes("<title>My stall on Makerstall</title>"));
+  assert.doesNotMatch(badge, /<script|\son[a-z]+=|href=|<image|<foreignObject|url\(/i, "a plain picture: no script, link or outside file");
+  const shared = JSON.parse(read("s/index.json"));
+  assert.ok(shared.includes("juw12"));
+  for (const name of shared) {
+    assert.ok(validName(name) && name === name.toLowerCase(), name);
+    const page = read(`s/${name}/index.html`);
+    assert.ok(page.includes(`<meta property="og:image" content="https://juw12.github.io/makerstall/s/${name}/card.png">`), name);
+    assert.match(page, new RegExp(`<meta http-equiv="refresh" content="0; url=\\.\\./\\.\\./\\?u=${name}">`, "i"), name);
+    assert.doesNotMatch(page, /<script|\son[a-z]+=|style=/i, name);
+    const picture = readFileSync(new URL(`../s/${name}/card.png`, import.meta.url));
+    assert.equal(picture.readUInt32BE(16), 1200, "link previews want 1200 x 630");
+    assert.equal(picture.readUInt32BE(20), 630);
+  }
+  for (const file of ["s/index.json", "badge.svg"]) assert.ok(read("sw.js").includes(`"${file}"`), `${file} in the offline list`);
 });
 
 test("filters", () => {
