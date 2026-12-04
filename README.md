@@ -33,8 +33,9 @@ Live: **https://juw12.github.io/makerstall/** · example stall: https://juw12.gi
 5. **List yourself** on the start page: press *List yourself*. The directory shows the GitHub name that opened
    the request, so nobody can list somebody else. A listed maker also gets a link of the form
    `https://juw12.github.io/makerstall/s/your-github-name/`: posted in a chat or on a social site it shows the
-   stall's picture, then opens the stall. These pages are made by hand with `scripts/make_share.py` when a maker
-   is added, so the picture shows the numbers of the day it was made (the date is on it).
+   stall's picture, then opens the stall. A workflow makes that page a few minutes after you join and writes the
+   links on your request. It looks again every day and makes the page anew when your numbers changed, so the
+   date on the picture is the day those numbers were read. Close your request and the page is removed.
 
 ## Your own prices and listings
 
@@ -119,11 +120,15 @@ The version history is inside the app (footer, *version history*) and in [CHANGE
 
 ```
 python -m http.server 8765      # then open http://127.0.0.1:8765/
-node --test tests/              # 19 tests, including hostile text and links in a maker's file
+node --test tests/              # 20 tests, including hostile text and links in a maker's file
 python scripts/make_changelog.py --check
 python scripts/make_release.py   # the Windows and Mac files, into dist/
 python scripts/make_share.py juw12   # a listed maker's link-preview page in s/ (needs playwright and pillow)
 ```
+
+Three workflows in `.github/workflows/` do the rest without anyone pressing anything: `share-pages.yml` (the
+link-preview pages and the note to a new maker), `android.yml` (builds the APK for every new build, opens it on
+an emulator, attaches it to the release) and `desktop.yml` (opens the Mac and Windows launchers on real machines).
 
 No build step and no dependencies. `core.js` holds the logic (no page access, so node can test it), `app.js`
 draws the page, `card.js` draws the picture, `sw.js` keeps the offline copy.

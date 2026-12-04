@@ -1,9 +1,13 @@
 name: Android package
 
 # Builds Makerstall.apk, opens it on an emulator, then attaches it to the release of the current build.
-# Start it by hand: Actions > Android package > Run workflow.
+# Runs by itself when a new build is recorded in versions.json, and by hand (Actions > Android package > Run workflow).
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "versions.json"
   workflow_dispatch:
 
 permissions:

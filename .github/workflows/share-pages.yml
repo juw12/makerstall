@@ -1,0 +1,100 @@
+name: Share pages
+
+# Keeps s/<name>/ (the link a listed maker posts) in step with the directory, with nobody pressing anything:
+# when a maker joins or leaves, once a day, and by hand (Actions > Share pages > Run workflow).
+# A maker who joins also gets one note on their issue with the stall link, the link to post and the badge.
+
+on:
+  issues:
+    types: [opened, reopened, closed]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: share-pages
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    # Issues that are not directory requests (the wanted board, questions) do not start a run.
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'maker')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Install the browser
+        run: |
+          set -eu
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet playwright==1.60.0 pillow==12.2.0
+          "$RUNNER_TEMP/venv/bin/python" -m playwright install --with-deps chromium
+
+      # This job can only read. The token signs the lookups so the shared runner address does not hit GitHub's limit.
+      - name: Draw the pages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" scripts/make_share.py --floor
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: share-pages
+          path: s/
+          if-no-files-found: error
+          retention-days: 3
+
+  keep:
+    needs: draw
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Take the pages that were drawn
+        run: rm -rf s
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: share-pages
+          path: s
+
+      - name: Keep what changed
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all s
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit --quiet -m "share pages: the directory as of $(date -u +%F)"
+          for attempt in 1 2 3; do
+            if git pull --quiet --rebase origin main && git push --quiet origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+
+      # The name comes from GitHub (who opened the issue), goes in through the environment and is checked by the script.
+      - name: Welcome the new maker
+        if: github.event_name == 'issues' && github.event.action == 'opened'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.event.issue.user.login }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set -eu
+          python3 scripts/welcome.py "$LOGIN" > "$RUNNER_TEMP/welcome.md"
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/welcome.md"
