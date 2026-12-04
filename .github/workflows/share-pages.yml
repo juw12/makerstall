@@ -98,3 +98,39 @@ jobs:
           set -eu
           python3 scripts/welcome.py "$LOGIN" > "$RUNNER_TEMP/welcome.md"
           gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/welcome.md"
+
+  # One line to the owner's status bot when somebody opens a request, so nobody has to watch the repo.
+  # Only the name GitHub gives for the author and the issue number are sent, never text the author typed.
+  tell:
+    if: github.event_name == 'issues' && github.event.action == 'opened'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Tell the owner
+        env:
+          PUSH_URL: ${{ secrets.STATUS_PUSH_URL }}
+          PUSH_KEY: ${{ secrets.STATUS_PUSH_KEY }}
+          LOGIN: ${{ github.event.issue.user.login }}
+          NUMBER: ${{ github.event.issue.number }}
+          IS_MAKER: ${{ contains(github.event.issue.labels.*.name, 'maker') }}
+          IS_WANTED: ${{ contains(github.event.issue.labels.*.name, 'wanted') }}
+        run: |
+          set -eu
+          if [ -z "$PUSH_URL" ] || [ -z "$PUSH_KEY" ]; then
+            echo "No status bot is set up for this repository."
+            exit 0
+          fi
+          printf '%s' "$LOGIN" | grep -Eq '^[A-Za-z0-9-]{1,39}$'
+          printf '%s' "$NUMBER" | grep -Eq '^[0-9]{1,9}$'
+          if [ "$IS_MAKER" = "true" ]; then
+            words="New maker on the floor: $LOGIN. https://juw12.github.io/makerstall/?u=$LOGIN"
+          elif [ "$IS_WANTED" = "true" ]; then
+            words="New wanted post by $LOGIN: https://github.com/$GITHUB_REPOSITORY/issues/$NUMBER"
+          else
+            words="New issue by $LOGIN: https://github.com/$GITHUB_REPOSITORY/issues/$NUMBER"
+          fi
+          curl --fail --silent --show-error --max-time 30 -X POST "$PUSH_URL" \
+            -H "Authorization: Bearer $PUSH_KEY" -H "Content-Type: application/json" -H "User-Agent: hone-status/1" \
+            --data "{\"view\":\"makerstall\",\"note\":\"$words\"}" > /dev/null
+          echo "Sent."

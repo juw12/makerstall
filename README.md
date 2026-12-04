@@ -110,9 +110,13 @@ and Karla, served from [`fonts/`](fonts/) under the SIL Open Font License.
 
 The Windows and Mac downloads are small launchers, not installers of a program: they open the live site in a
 window of its own (Edge or Chrome in app mode), download nothing, and so always show the newest build. Windows
-may ask before running a downloaded script (*More info*, *Run anyway*). The Mac app is not signed: the first
-time, right-click it and choose **Open**. The Mac launcher has not been run on a Mac yet; the Windows one was
-run on Windows 11.
+may ask before running a downloaded script (*More info*, *Run anyway*). The Mac app is not signed, so macOS
+refuses it the first time. On macOS 15 and newer, open *System Settings > Privacy & Security* and press
+**Open Anyway**; on older versions, right-click the app and choose **Open**.
+
+A workflow opens both launchers on real machines each time they change and keeps a screenshot: the Mac one on
+macOS 26 (Apple silicon, Chrome), the Windows one on Windows Server 2025 (Edge). The Windows one was also run by
+hand on Windows 11.
 
 The version history is inside the app (footer, *version history*) and in [CHANGELOG.md](CHANGELOG.md).
 
