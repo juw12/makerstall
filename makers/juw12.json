@@ -300,6 +300,12 @@
    "url": "https://juw12.github.io/makerstall/",
    "listings": [
     {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2026-12-07",
+     "url": ""
+    },
+    {
      "site": "TinyLaunch",
      "status": "scheduled, pending review",
      "date": "2027-09-27",
