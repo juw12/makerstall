@@ -181,3 +181,16 @@ test("the hosted market file passes the same checks as anybody's", () => {
   }
   assert.equal(market.support.length, raw.support.length);
 });
+
+test("the look: fonts come from this site only, each one exists and is kept for offline use", () => {
+  const styles = read("styles.css");
+  const files = [...styles.matchAll(/url\("([^"]+)"\)/g)].map((match) => match[1]);
+  assert.ok(files.length >= 2, "two typefaces");
+  for (const file of files) {
+    assert.match(file, /^fonts\/[\w-]+\.woff2$/, file);
+    assert.ok(readFileSync(new URL("../" + file, import.meta.url)).length > 1000, file);
+    assert.ok(read("sw.js").includes(`"${file}"`), `${file} in the offline list`);
+  }
+  assert.doesNotMatch(styles + read("index.html"), /fonts\.googleapis|fonts\.gstatic|@import/);
+  for (const name of ["--card-back", "--card-text", "--card-accent", "--display", "--body"]) assert.ok(styles.includes(name + ":"), name);
+});

@@ -2,7 +2,7 @@
 // Every text that comes from GitHub or from a maker's file is untrusted: it is cut to length here and only ever
 // shown as text by app.js. Every link must pass safeUrl().
 
-export const BUILD = 2;
+export const BUILD = 3;
 export const HOME_REPO = "juw12/makerstall";
 export const MARKET_FILE = "makerstall.json";
 

@@ -1,6 +1,6 @@
 // Makerstall page. Data is shown with textContent only (see el()): nothing from GitHub or a maker's file is ever HTML.
-import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, buildStall, filterProjects, limitMessage, listingText, parseFunding, readBoard, safeUrl, validName } from "./core.js?v=2";
-import { drawCard } from "./card.js?v=2";
+import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, buildStall, filterProjects, limitMessage, listingText, parseFunding, readBoard, safeUrl, validName } from "./core.js?v=3";
+import { drawCard, readTheme } from "./card.js?v=3";
 
 const API = "https://api.github.com";
 const RAW = "https://raw.githubusercontent.com";
@@ -90,9 +90,8 @@ function fail(title, words) {
 }
 
 function projectItem(login, project) {
-  const chips = el("div", { class: "chips" }, [
-    el("span", { class: `chip ${project.price.kind}`, text: project.price.label }),
-    el("span", { class: "chip", text: `${project.stars.toLocaleString("en-US")} star${project.stars === 1 ? "" : "s"}` }),
+  const facts = el("div", { class: "chips" }, [
+    project.stars > 0 && el("span", { class: "chip", text: `${project.stars.toLocaleString("en-US")} GitHub star${project.stars === 1 ? "" : "s"}` }),
     project.language && el("span", { class: "chip", text: project.language }),
     project.archived && el("span", { class: "chip", text: "No longer updated" }),
   ]);
@@ -106,15 +105,17 @@ function projectItem(login, project) {
     ask && el("a", { class: "button plain", href: ask, text: "Ask the maker" }),
   ]);
   return el("li", { class: "project" }, [
-    el("h3", { text: project.name }),
-    project.tagline && el("p", { text: project.tagline }),
-    chips, listings, actions,
+    el("div", { class: "project-top" }, [el("h3", { text: project.name }), el("span", { class: `price ${project.price.kind}`, text: project.price.label })]),
+    project.tagline && el("p", { class: "tagline", text: project.tagline }),
+    listings, facts.childNodes.length ? facts : null, actions,
   ]);
 }
 
+let shown = "all";
+
 function renderProjects(login, stall) {
-  const kept = filterProjects(stall.projects, { query: $("find").value, show: $("show").value, sort: $("sort").value });
-  $("projects").replaceChildren(...kept.map((project) => projectItem(login, project)));
+  const kept = filterProjects(stall.projects, { query: $("find").value, show: shown, sort: $("sort").value });
+  $("projects").replaceChildren(...(kept.length ? kept.map((project) => projectItem(login, project)) : [el("li", { class: "none", text: "Nothing on this stall matches that." })]));
   $("count").textContent = `${kept.length} of ${stall.projects.length}`;
 }
 
@@ -139,9 +140,21 @@ async function openStall(login) {
     result.stale ? `GitHub did not answer, so this is the copy saved on ${when}.` : "",
     stall.hasMarket ? "" : "This maker has not added prices or listings yet. Stars and links come straight from GitHub.",
   ].filter(Boolean).join(" ");
-  drawCard($("card"), stall, when);
-  $("show").replaceChildren(...Object.entries(SHOWS).map(([value, label]) => el("option", { value, text: label })));
-  for (const id of ["find", "show", "sort"]) $(id).oninput = () => renderProjects(maker.login, stall);
+  drawCard($("card"), stall, when, await readTheme());
+  shown = "all";
+  // Each way of looking at the stall is a button that says how many projects it holds; empty ones are left out.
+  $("shows").replaceChildren(...Object.entries(SHOWS).map(([value, label]) => {
+    const size = filterProjects(stall.projects, { show: value }).length;
+    if (!size && value !== "all") return null;
+    const button = el("button", { type: "button", class: "show", "data-show": value, "aria-pressed": String(value === shown) }, [el("b", { text: size.toLocaleString("en-US") }), el("span", { text: label })]);
+    button.onclick = () => {
+      shown = value;
+      for (const other of $("shows").children) other.setAttribute("aria-pressed", String(other === button));
+      renderProjects(maker.login, stall);
+    };
+    return button;
+  }).filter(Boolean));
+  for (const id of ["find", "sort"]) $(id).oninput = () => renderProjects(maker.login, stall);
   $("save-card").onclick = () => $("card").toBlob((blob) => {
     const link = el("a", { download: `makerstall-${maker.login}.png` });
     link.href = URL.createObjectURL(blob);
@@ -197,9 +210,9 @@ function start() {
   $("join").href = `https://github.com/${HOME_REPO}/issues/new?template=join.yml`;
   $("post").href = `https://github.com/${HOME_REPO}/issues/new?template=wanted.yml`;
   $("versions-open").onclick = openVersions;
-  $("lookup").onsubmit = (event) => {
+  for (const [form, field] of [["lookup", "who"], ["lookup-home", "who-home"]]) $(form).onsubmit = (event) => {
     event.preventDefault();
-    const name = $("who").value.trim().replace(/^@/, "").replace(/^https:\/\/github\.com\//i, "").replace(/\/.*$/, "");
+    const name = $(field).value.trim().replace(/^@/, "").replace(/^https:\/\/github\.com\//i, "").replace(/\/.*$/, "");
     if (validName(name)) location.search = `?u=${name}`;
     else fail("That is not a GitHub name", "A GitHub name has letters, digits and single dashes, 39 characters at most.");
   };
