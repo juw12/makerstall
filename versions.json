@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "build": 6,
+      "date": "2026-12-04",
+      "title": "Look inside a project, and the same prices in Cairn",
+      "changes": [
+        "Look inside, on every project: opens its page in Cairn with its pictures, README, releases and latest changes, so a buyer can see what it is made of before paying or installing",
+        "Ranking in Cairn, on every stall: the maker's projects ranked by how finished and how promising each one is. Both links open without an account",
+        "Cairn's Projects page now shows the prices and listings of a stall. It reads the same makerstall.json, so a maker keeps one file and a price changed in it shows in both apps",
+        "makers/index.json names the makers whose file is kept on this site, so another app can check before it asks for one"
+      ]
+    },
+    {
       "build": 5,
       "date": "2026-12-04",
       "title": "Your stall, on the start page",

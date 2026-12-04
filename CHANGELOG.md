@@ -2,6 +2,13 @@
 
 Made from `versions.json` by `scripts/make_changelog.py`. Do not edit by hand.
 
+## Build 6 (2026-12-04): Look inside a project, and the same prices in Cairn
+
+- Look inside, on every project: opens its page in Cairn with its pictures, README, releases and latest changes, so a buyer can see what it is made of before paying or installing
+- Ranking in Cairn, on every stall: the maker's projects ranked by how finished and how promising each one is. Both links open without an account
+- Cairn's Projects page now shows the prices and listings of a stall. It reads the same makerstall.json, so a maker keeps one file and a price changed in it shows in both apps
+- makers/index.json names the makers whose file is kept on this site, so another app can check before it asks for one
+
 ## Build 5 (2026-12-04): Your stall, on the start page
 
 - A stall that is not in the makers' directory yet says so in one line, with a link that adds it: one press on GitHub

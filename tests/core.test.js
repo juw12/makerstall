@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { BUILD, askLink, badgeMarkdown, buildStall, clean, filterProjects, limitMessage, listingText, normalizeMarket, onTheFloor, parseFunding, priceOf, readBoard, safeUrl, shareLink, validName } from "../core.js";
+import { readFileSync, readdirSync } from "node:fs";
+import { BUILD, CAIRN_SITE, askLink, badgeMarkdown, buildStall, cairnLink, clean, filterProjects, limitMessage, listingText, normalizeMarket, onTheFloor, parseFunding, priceOf, readBoard, safeUrl, shareLink, validName } from "../core.js";
 
 const read = (name) => readFileSync(new URL("../" + name, import.meta.url), "utf8");
 const repo = (name, extra = {}) => ({ name, description: `About ${name}`, stargazers_count: 0, forks_count: 0, language: "Python", pushed_at: "2026-11-01T00:00:00Z",
@@ -223,6 +223,26 @@ test("the hosted market file passes the same checks as anybody's", () => {
     for (const [index, entry] of project.listings.entries()) if (entry.date) assert.equal(kept.listings[index].date, entry.date, name);
   }
   assert.equal(market.support.length, raw.support.length);
+});
+
+test("the list of hosted files names every file in makers/, and nothing else", () => {
+  // Cairn's Projects page reads makers/index.json first, so it never asks for a file that is not there.
+  const listed = JSON.parse(read("makers/index.json")).makers;
+  const files = readdirSync(new URL("../makers/", import.meta.url)).filter((name) => name.endsWith(".json") && name !== "index.json").map((name) => name.slice(0, -5));
+  assert.deepEqual([...listed].sort(), files.sort());
+  for (const name of listed) assert.ok(validName(name) && name === name.toLowerCase(), name);
+});
+
+test("links to Cairn: a maker's ranking and one project's page, for real names only", () => {
+  assert.equal(CAIRN_SITE, "https://juw12.github.io/cairn/");
+  assert.equal(cairnLink("ann"), "https://juw12.github.io/cairn/#/projects/ann");
+  assert.equal(cairnLink("ann", "tool"), "https://juw12.github.io/cairn/#/projects/ann/tool");
+  assert.equal(cairnLink("ann", "ann.github.io"), "https://juw12.github.io/cairn/#/projects/ann/ann.github.io");
+  for (const bad of ["", "-ann", "ann/x", "<script>", null]) assert.equal(cairnLink(bad, "tool"), "", String(bad));
+  for (const bad of ["a/b", "a b", "..", ".", "a?b", "a#b", "<b>", "x".repeat(101), null, 7]) assert.equal(cairnLink("ann", bad), "", String(bad));
+  // Every project on a stall gets one: the name is the repo's, never the display name from the maker's file.
+  const stall = buildStall(USER, [repo("tool")], { projects: { tool: { name: "The <b>Tool</b>", price: "$5" } } });
+  assert.equal(cairnLink(stall.maker.login, stall.projects[0].repo), "https://juw12.github.io/cairn/#/projects/ann/tool");
 });
 
 test("the look: fonts come from this site only, each one exists and is kept for offline use", () => {
