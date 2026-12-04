@@ -105,7 +105,7 @@ and Karla, served from [`fonts/`](fonts/) under the SIL Open Font License.
 | **iPhone** | Open the site in Safari, Share, **Add to Home Screen**. It then opens full screen, and works again offline with the last data. |
 | **Windows** | [Makerstall-Windows-Setup.cmd](https://github.com/juw12/makerstall/releases/latest/download/Makerstall-Windows-Setup.cmd): puts Makerstall in the Start menu and opens it in its own window. Remove it with `Makerstall-Windows-Setup.cmd /uninstall`. |
 | **Mac** | [Makerstall-macOS.zip](https://github.com/juw12/makerstall/releases/latest/download/Makerstall-macOS.zip): unzip, then open `Makerstall.app`. |
-| **Android** | No download yet. Until there is one: open the site in Chrome, menu, **Install app**. |
+| **Android** | [Makerstall.apk](https://github.com/juw12/makerstall/releases/latest/download/Makerstall.apk): open it on the phone and allow your browser to install apps. It opens the live site full screen and needs Chrome or another browser on the phone. It is not in the Play Store. Or skip the download: open the site in Chrome, menu, **Install app**. |
 
 The Windows and Mac downloads are small launchers, not installers of a program: they open the live site in a
 window of its own (Edge or Chrome in app mode), download nothing, and so always show the newest build. Windows
