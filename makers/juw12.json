@@ -279,6 +279,20 @@
     }
    ]
   },
+  "makerstall": {
+   "name": "Makerstall",
+   "tagline": "Every maker's projects, prices and listings on one page",
+   "price": "Free",
+   "url": "https://juw12.github.io/makerstall/",
+   "listings": [
+    {
+     "site": "TinyLaunch",
+     "status": "scheduled, pending review",
+     "date": "2027-09-27",
+     "url": ""
+    }
+   ]
+  },
   "meetline": {
    "name": "Meetline",
    "tagline": "Find the fairest place for 2 to 8 people to meet",
