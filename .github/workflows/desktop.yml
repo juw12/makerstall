@@ -40,6 +40,11 @@ jobs:
           sw_vers | tee out/mac-version.txt
           uname -m | tee -a out/mac-version.txt
 
+      # Chrome on this machine was put there by an installer and has never been opened, so macOS would first ask
+      # about Chrome itself. On a person's Mac that question was answered the day they installed Chrome.
+      - name: Let the machine's own Chrome open
+        run: sudo xattr -dr com.apple.quarantine "/Applications/Google Chrome.app" || true
+
       - name: Open the app
         run: |
           set -eu
