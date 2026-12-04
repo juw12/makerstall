@@ -22,7 +22,7 @@ jobs:
   draw:
     # Issues that are not directory requests (the wanted board, questions) do not start a run.
     if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'maker')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # the browser's installer knows this release; ubuntu-latest moved past it
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
