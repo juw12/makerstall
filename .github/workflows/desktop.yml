@@ -1,0 +1,122 @@
+name: Desktop launchers
+
+# Opens the Mac and Windows downloads on real machines and keeps what it saw (a screenshot and the process list).
+# Runs when the launchers change, and by hand (Actions > Desktop launchers > Run workflow).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "desktop/**"
+      - "scripts/make_release.py"
+      - ".github/workflows/desktop.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-launchers
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Build and unzip the download
+        run: |
+          set -eu
+          python3 scripts/make_release.py
+          mkdir -p out work
+          ditto -x -k dist/Makerstall-macOS.zip work   # what a double-click on the zip does
+          test -x work/Makerstall.app/Contents/MacOS/Makerstall
+          plutil -lint work/Makerstall.app/Contents/Info.plist
+          test -s work/Makerstall.app/Contents/Resources/Makerstall.icns
+          sw_vers | tee out/mac-version.txt
+          uname -m | tee -a out/mac-version.txt
+
+      - name: Open the app
+        run: |
+          set -eu
+          open work/Makerstall.app
+          found=""
+          for attempt in $(seq 1 30); do
+            found=$(ps ax -o command | grep -F -- "--app=https://juw12.github.io/makerstall/" | grep -v grep | head -n 1 || true)
+            [ -n "$found" ] && break
+            sleep 2
+          done
+          echo "$found" | cut -c 1-300 | tee out/mac-process.txt
+          [ -n "$found" ] || { echo "No browser window in app mode was started."; exit 1; }
+          sleep 20
+          screencapture -x out/mac-open.png || echo "No screenshot on this machine."
+
+      # A download from a browser carries a quarantine mark. This records what macOS says about the app with that mark;
+      # the app is not signed, so a refusal here is expected and does not fail the run.
+      - name: Ask Gatekeeper
+        run: |
+          xattr -w com.apple.quarantine "0083;$(printf %x "$(date +%s)");Safari;" work/Makerstall.app || true
+          spctl --assess --type execute --verbose=4 work/Makerstall.app 2>&1 | tee out/mac-gatekeeper.txt || true
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: mac-launcher
+          path: out/
+          retention-days: 14
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Add the Start menu entry, open the app, remove the entry
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python scripts/make_release.py
+          New-Item -ItemType Directory -Force out | Out-Null
+          $link = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Makerstall.lnk"
+
+          cmd /c "dist\Makerstall-Windows-Setup.cmd /shortcut"
+          if (-not (Test-Path $link)) { throw "The Start menu entry was not made." }
+          $entry = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+          "$($entry.TargetPath) $($entry.Arguments)" | Tee-Object out/windows-shortcut.txt
+          if ($entry.Arguments -ne "--app=https://juw12.github.io/makerstall/") { throw "The entry does not open Makerstall." }
+
+          cmd /c "dist\Makerstall-Windows-Setup.cmd"
+          $found = $null
+          foreach ($attempt in 1..30) {
+            $found = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*--app=https://juw12.github.io/makerstall/*" } | Select-Object -First 1
+            if ($found) { break }
+            Start-Sleep -Seconds 2
+          }
+          if (-not $found) { throw "No browser window in app mode was started." }
+          $found.CommandLine.Substring(0, [Math]::Min(300, $found.CommandLine.Length)) | Tee-Object out/windows-process.txt
+          (Get-CimInstance Win32_OperatingSystem).Caption | Tee-Object out/windows-version.txt
+
+          Start-Sleep -Seconds 20
+          try {
+            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+            $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $picture = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height
+            [System.Drawing.Graphics]::FromImage($picture).CopyFromScreen($screen.Location, [System.Drawing.Point]::Empty, $screen.Size)
+            $picture.Save("$PWD\out\windows-open.png")
+          } catch { "No screenshot on this machine: $_" }
+
+          cmd /c "dist\Makerstall-Windows-Setup.cmd /uninstall"
+          if (Test-Path $link) { throw "The Start menu entry was not removed." }
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: windows-launcher
+          path: out/
+          retention-days: 14
