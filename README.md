@@ -14,6 +14,9 @@ Live: **https://juw12.github.io/makerstall/** · example stall: https://juw12.gi
   on that project, only where the maker allows issues).
 - A price such as **$5 or free** means pay what you want: **Open** works without paying, and **Pay the maker**
   goes to the maker's own pay link. Makerstall is not part of that payment.
+- **Look inside** opens the project's page in [Cairn](https://juw12.github.io/cairn/): its pictures, README,
+  releases and latest changes, so you can see what it is made of before you pay or install. **Ranking in Cairn**
+  on a stall shows the maker's projects ranked by how finished and how promising each one is.
 - Find a project by word, show only free or priced ones, order by stars or by newest work.
 - Looking for a tool nobody has listed? **Post a request** on the wanted board. Makers read it.
 
@@ -81,6 +84,11 @@ Rules the page applies to this file, and to everything else it reads:
   Any other text is a fixed price, and `buy` becomes **Get it**.
 - Dates are `YYYY-MM-DD`.
 
+**One file, two apps.** [Cairn](https://github.com/juw12/cairn), a second brain that ranks your repos, reads the
+same `makerstall.json`: its Projects page shows each project's price and listings next to its scores, counts
+them in a Market block and links to your stall. Change a price in the file and both apps show it. A price
+never changes a score in Cairn.
+
 ## The look
 
 Paper, ink and one striped awning; each price hangs on a tag. The rules (colours with measured contrast, the two
@@ -124,7 +132,7 @@ The version history is inside the app (footer, *version history*) and in [CHANGE
 
 ```
 python -m http.server 8765      # then open http://127.0.0.1:8765/
-node --test tests/              # 20 tests, including hostile text and links in a maker's file
+node --test tests/              # 22 tests, including hostile text and links in a maker's file
 python scripts/make_changelog.py --check
 python scripts/make_release.py   # the Windows and Mac files, into dist/
 python scripts/make_share.py juw12   # a listed maker's link-preview page in s/ (needs playwright and pillow)
@@ -138,7 +146,8 @@ No build step and no dependencies. `core.js` holds the logic (no page access, so
 draws the page, `card.js` draws the picture, `sw.js` keeps the offline copy.
 
 `makers/juw12.json` is written by a script on the author's PC from his launch records; it passes the same
-checks as anybody's file. His prices are suggestions ("$3 or free", "$5 or free", "$9 or free"): every
+checks as anybody's file. `makers/index.json` names the makers whose file is kept here, so another app (Cairn)
+can check before it asks for one; a test keeps it equal to the folder. His prices are suggestions ("$3 or free", "$5 or free", "$9 or free"): every
 project is free to use, and the pay link is a one-time GitHub Sponsors payment.
 
 Security: [SECURITY.md](SECURITY.md). Licence: [MIT](LICENSE).

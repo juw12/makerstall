@@ -1,6 +1,6 @@
 // Makerstall page. Data is shown with textContent only (see el()): nothing from GitHub or a maker's file is ever HTML.
-import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, badgeMarkdown, buildStall, filterProjects, limitMessage, listingText, parseFunding, onTheFloor, readBoard, safeUrl, shareLink, validName } from "./core.js?v=5";
-import { drawCard, readTheme } from "./card.js?v=5";
+import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, badgeMarkdown, buildStall, cairnLink, filterProjects, limitMessage, listingText, parseFunding, onTheFloor, readBoard, safeUrl, shareLink, validName } from "./core.js?v=6";
+import { drawCard, readTheme } from "./card.js?v=6";
 
 const API = "https://api.github.com";
 const RAW = "https://raw.githubusercontent.com";
@@ -98,6 +98,9 @@ function projectItem(login, project) {
   const listings = project.listings.length ? el("ul", { class: "listings" }, project.listings.map((entry) =>
     el("li", {}, [entry.url ? el("a", { href: entry.url, text: listingText(entry) }) : el("span", { text: listingText(entry) })]))) : null;
   const ask = askLink(login, project);
+  // Before paying or installing, a buyer can see what the project is made of: Cairn shows its pictures, README,
+  // releases and latest changes on one page.
+  const inside = cairnLink(login, project.repo);
   // "$5 or free": opening it is the main thing and paying is the buyer's choice, so the pay link is the quiet button.
   const choice = project.price.kind === "choice";
   const sold = project.buy && !choice;
@@ -105,6 +108,7 @@ function projectItem(login, project) {
     sold && el("a", { class: "button", href: project.buy, text: project.price.kind === "paid" ? `Get it · ${project.price.label}` : "Get it" }),
     project.page && el("a", { class: sold ? "button plain" : "button", href: project.page, text: "Open" }),
     project.buy && choice && el("a", { class: "button plain", href: project.buy, text: "Pay the maker" }),
+    inside && el("a", { class: "button plain", href: inside, text: "Look inside", title: "Its pictures, README, releases and latest changes, in Cairn" }),
     project.code && el("a", { class: "button plain", href: project.code, text: "Code" }),
     ask && el("a", { class: "button plain", href: ask, text: "Ask the maker" }),
   ]);
@@ -138,6 +142,7 @@ async function openStall(login) {
   $("maker-actions").replaceChildren(
     ...[maker.contact && el("a", { class: "button", href: maker.contact, text: "Contact" }),
       maker.url && el("a", { class: "button plain", href: maker.url, text: "Follow on GitHub" }),
+      cairnLink(maker.login) && el("a", { class: "button plain", href: cairnLink(maker.login), text: "Ranking in Cairn", title: "These projects ranked by how finished and how promising each one is, in Cairn" }),
       ...stall.support.map((entry) => el("a", { class: "button plain", href: entry.url, text: `Support: ${entry.name}` }))].filter(Boolean));
   const when = dateText(result.at);
   $("stall-note").textContent = [

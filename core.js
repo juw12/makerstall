@@ -2,12 +2,22 @@
 // Every text that comes from GitHub or from a maker's file is untrusted: it is cut to length here and only ever
 // shown as text by app.js. Every link must pass safeUrl().
 
-export const BUILD = 5;
+export const BUILD = 6;
 export const HOME_REPO = "juw12/makerstall";
 export const MARKET_FILE = "makerstall.json";
 
 const NAME = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 export const validName = (name) => typeof name === "string" && NAME.test(name);
+
+// Cairn (github.com/juw12/cairn) ranks the same repos by how finished and how promising each is, and shows what
+// is inside one: pictures, README, releases, latest changes. A stall links there; Cairn's Projects page reads the
+// same makerstall.json and links back. With no repo: the maker's ranking.
+export const CAIRN_SITE = "https://juw12.github.io/cairn/";
+export function cairnLink(login, repo = "") {
+  if (!validName(login)) return "";
+  if (repo === "") return `${CAIRN_SITE}#/projects/${login}`;
+  return typeof repo === "string" && /^[\w.-]{1,100}$/.test(repo) && !/^\.+$/.test(repo) ? `${CAIRN_SITE}#/projects/${login}/${repo}` : "";
+}
 
 export function clean(value, max = 200) {
   if (typeof value !== "string" && typeof value !== "number") return "";
