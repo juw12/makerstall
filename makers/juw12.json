@@ -133,6 +133,12 @@
      "status": "scheduled, pending review",
      "date": "2027-02-01",
      "url": ""
+    },
+    {
+     "site": "PeerPush",
+     "status": "in the free queue",
+     "date": "",
+     "url": "https://peerpush.com/p/gate-2cf0ba2e"
     }
    ],
    "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=9"
@@ -310,6 +316,12 @@
      "status": "scheduled, pending review",
      "date": "2027-09-27",
      "url": ""
+    },
+    {
+     "site": "PeerPush",
+     "status": "in the free queue",
+     "date": "",
+     "url": "https://peerpush.com/p/makerstall-cc9ded8b"
     }
    ],
    "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=5"
@@ -710,6 +722,12 @@
    "price": "$5 or free",
    "url": "https://juw12.github.io/p/titip/",
    "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2027-01-05",
+     "url": ""
+    },
     {
      "site": "TinyLaunch",
      "status": "scheduled, pending review",
