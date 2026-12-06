@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { BUILD, CAIRN_SITE, askLink, badgeMarkdown, buildStall, cairnLink, clean, filterProjects, limitMessage, listingText, normalizeMarket, onTheFloor, parseFunding, priceOf, readBoard, safeUrl, shareLink, validName } from "../core.js";
+import { BUILD, CAIRN_SITE, askLink, badgeMarkdown, buildStall, cairnLink, clean, filterProjects, limitMessage, listingText, normalizeMarket, onTheFloor, parseFunding, pinnedName, priceOf, readBoard, readRecent, rememberStall, safeUrl, shareLink, validName, viewLink, viewOf, VIEWS } from "../core.js";
 
 const read = (name) => readFileSync(new URL("../" + name, import.meta.url), "utf8");
 const repo = (name, extra = {}) => ({ name, description: `About ${name}`, stargazers_count: 0, forks_count: 0, language: "Python", pushed_at: "2026-11-01T00:00:00Z",
@@ -268,4 +268,59 @@ test("a maker who is not in the directory can be told so", () => {
   const page = read("index.html");
   assert.match(page, /id="claim" hidden/);
   assert.match(read("app.js"), /claim-link/);
+});
+
+test("screens: an address names one screen, and anything odd is the start", () => {
+  assert.deepEqual(viewOf(""), { view: "home", login: "" });
+  assert.deepEqual(viewOf("?v=makers"), { view: "makers", login: "" });
+  assert.deepEqual(viewOf("?v=wanted"), { view: "wanted", login: "" });
+  assert.deepEqual(viewOf("?v=guide"), { view: "guide", login: "" });
+  for (const odd of ["?v=", "?v=admin", "?v=__proto__", "?v=constructor", "?v=home", "?x=1", null, undefined, 7]) assert.equal(viewOf(odd).view, "home", String(odd));
+  assert.deepEqual(viewOf("?u=ann"), { view: "stall", login: "ann" });
+  assert.deepEqual(viewOf("?u=ann&v=makers"), { view: "stall", login: "ann" }, "a stall wins over a screen");
+  for (const bad of ["?u=", "?u=-ann", "?u=a/b", "?u=<script>"]) assert.deepEqual(viewOf(bad), { view: "badname", login: "" }, bad);
+});
+
+test("screens: every menu entry has a link, and the page has a section and a menu line for each", () => {
+  assert.deepEqual(Object.keys(VIEWS), ["home", "makers", "wanted", "guide"]);
+  assert.equal(viewLink("home"), "./");
+  assert.equal(viewLink("makers"), "?v=makers");
+  assert.equal(viewLink("nowhere"), "./");
+  const page = read("index.html");
+  for (const view of Object.keys(VIEWS)) {
+    assert.ok(page.includes(`href="${viewLink(view)}" data-view="${view}"`), `menu line for ${view}`);
+    assert.ok(page.includes(`<section id="${view === "home" ? "home" : view + "-view"}" hidden>`), `section for ${view}`);
+    assert.equal(viewOf(viewLink(view).replace("./", "")).view, view);
+  }
+  assert.equal([...page.matchAll(/<h1[\s>]/g)].length, 6, "one h1 in each of the six sections");
+  assert.match(page, /<body class="app">/);
+  assert.match(page, /id="menu-open" aria-controls="side" aria-expanded="false"/);
+});
+
+test("the menu's memory: newest first, one line per maker, real names only, never more than asked", () => {
+  let list = [];
+  for (const name of ["ann", "bob", "cat", "dan", "eve", "fay"]) list = rememberStall(list, name, name.toUpperCase());
+  assert.deepEqual(list.map((entry) => entry.login), ["fay", "eve", "dan", "cat", "bob"]);
+  list = rememberStall(list, "CAT", "Cat Again");
+  assert.deepEqual(list.map((entry) => entry.login), ["CAT", "fay", "eve", "dan", "bob"]);
+  assert.equal(list[0].name, "Cat Again");
+  assert.deepEqual(rememberStall(list, "not a name"), list, "a bad name changes nothing");
+  assert.equal(rememberStall([], "ann")[0].name, "ann", "no display name: the GitHub name is shown");
+  assert.equal(rememberStall([], "ann", "x".repeat(300))[0].name.length, 60);
+});
+
+test("the menu's memory: whatever is in storage, only clean lines come back", () => {
+  for (const junk of [null, undefined, "text", 7, {}, [null, 1, "x", {}, { login: 5 }, { login: "<b>" }, { login: "a/b" }]]) assert.deepEqual(readRecent(junk), [], JSON.stringify(junk));
+  const kept = readRecent([{ login: "ann", name: "Ann\u202eLee\u0000" }, { login: "ANN" }, { login: "bob", name: 12 }, { login: "javascript:alert(1)" }]);
+  assert.deepEqual(kept, [{ login: "ann", name: "Ann Lee" }, { login: "bob", name: "12" }]);
+  assert.equal(pinnedName("ann"), "ann");
+  for (const junk of [null, "", 5, {}, "a b", "<img>"]) assert.equal(pinnedName(junk), "", JSON.stringify(junk));
+});
+
+test("the app frame is only on the app's own page: the share pages keep the plain page", () => {
+  const styles = read("styles.css");
+  for (const rule of styles.match(/@media \(min-width: 1120px\) \{[\s\S]*?\n\}/)[0].split("\n").slice(1, -1)) {
+    if (/display: grid|position: sticky|border-left/.test(rule)) assert.match(rule, /^\s*body\.app/, rule.trim().slice(0, 60));
+  }
+  assert.doesNotMatch(read("s/juw12/index.html"), /class="app"/);
 });

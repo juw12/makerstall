@@ -13,10 +13,39 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
-<body>
+<body class="app">
+<a class="skip" href="#main">Skip to the page</a>
+<nav class="side" id="side" aria-label="Makerstall">
+  <div class="side-head">
+    <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="28" height="28">Makerstall</a>
+    <button type="button" class="plain" id="menu-close">Close</button>
+  </div>
+  <ul class="nav" id="nav">
+    <li><a href="./" data-view="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9l2-5h14l2 5"/><path d="M3 9h18"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg><span class="label">Start</span></a></li>
+    <li><a href="?v=makers" data-view="makers"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.3c2.9.4 5 2.8 5 5.7"/></svg><span class="label">Makers</span><span class="tally" id="nav-makers"></span></a></li>
+    <li><a href="?v=wanted" data-view="wanted"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg><span class="label">Wanted</span><span class="tally" id="nav-wanted"></span></a></li>
+    <li><a href="?v=guide" data-view="guide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span class="label">For makers</span></a></li>
+  </ul>
+  <div class="side-group" id="mine-group" hidden>
+    <p class="side-title">My stall</p>
+    <ul class="nav" id="mine"></ul>
+  </div>
+  <div class="side-group" id="recent-group" hidden>
+    <p class="side-title">Opened lately</p>
+    <ul class="nav" id="recent"></ul>
+  </div>
+  <div class="side-foot">
+    <button type="button" class="link versions-open" id="versions-side">Version history</button>
+    <a id="source-side" target="_blank" rel="noopener">Source code</a>
+  </div>
+</nav>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="page" id="page">
 <header class="top">
+  <button type="button" class="menu-button" id="menu-open" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>Menu</button>
   <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="28" height="28">Makerstall</a>
   <form class="lookup" id="lookup" role="search">
     <label class="hidden" for="who">GitHub name</label>
@@ -40,28 +69,65 @@
       </div>
       <a class="sample" href="?u=juw12"><img src="icons/sample-card.png" alt="The numbers of juw12's stall as a picture: projects, how many are free to use, how many have a price, and where they are listed" width="600" height="520"><span id="sample-note">juw12's stall as drawn on 4 Dec 2026. Open the live one.</span></a>
     </div>
-    <div class="columns">
-      <section aria-labelledby="makers-title">
-        <div class="row-title"><h2 id="makers-title">Makers on the floor</h2><a class="quiet" id="join" target="_blank" rel="noopener">List yourself</a></div>
-        <ul class="makers" id="makers"></ul>
-        <p class="note" id="makers-note"></p>
-      </section>
-      <section aria-labelledby="wanted-title">
-        <div class="row-title"><h2 id="wanted-title">Wanted</h2><a class="quiet" id="post" target="_blank" rel="noopener">Post a request</a></div>
-        <p class="note">Looking for a tool that does one thing? Say so here. Makers read this board.</p>
-        <ul class="wanted" id="wanted"></ul>
-        <p class="note" id="wanted-note"></p>
-      </section>
+    <ul class="doors" aria-label="The other screens">
+      <li><a class="door" href="?v=makers"><b>Makers on the floor</b><span id="door-makers">The makers who asked to be shown here.</span></a></li>
+      <li><a class="door" href="?v=wanted"><b>Wanted</b><span id="door-wanted">Tools people are looking for.</span></a></li>
+      <li><a class="door" href="?v=guide"><b>For makers</b><span>Your stall already exists. Add prices, share the card, get listed.</span></a></li>
+    </ul>
+  </section>
+
+  <section id="makers-view" hidden>
+    <div class="view-head">
+      <div><h1>Makers on the floor</h1><p class="note" id="makers-count"></p></div>
+      <a class="button" id="join" target="_blank" rel="noopener">List yourself</a>
     </div>
-    <section class="how" aria-labelledby="how-title">
-      <h2 id="how-title">For makers</h2>
-      <ol>
-        <li><b>Your stall already exists.</b> Open <code>?u=your-github-name</code>. It lists your public repos, most starred first.</li>
-        <li><b>Add prices and listings.</b> Put a <code>makerstall.json</code> in your profile repo (<code>name/name</code>). The <a id="format" target="_blank" rel="noopener">format</a> is one small file.</li>
-        <li><b>Share it.</b> Every stall has a picture of its numbers to download and post, and a badge for your README that links back to it.</li>
-      </ol>
-      <p class="note">Makerstall takes no money and keeps no accounts. "Get it", "Pay the maker" and "Support" go to the maker's own links.</p>
-    </section>
+    <ul class="makers" id="makers"></ul>
+    <p class="note" id="makers-note"></p>
+    <p class="note view-foot">Every GitHub name has a stall. This list is the makers who asked to be shown here; it shows the GitHub name that opened the request, so nobody can list somebody else.</p>
+  </section>
+
+  <section id="wanted-view" hidden>
+    <div class="view-head">
+      <div><h1>Wanted</h1><p class="note">Looking for a tool that does one thing? Say so here. Makers read this board.</p></div>
+      <a class="button" id="post" target="_blank" rel="noopener">Post a request</a>
+    </div>
+    <ul class="wanted" id="wanted"></ul>
+    <p class="note" id="wanted-note"></p>
+  </section>
+
+  <section id="guide-view" hidden>
+    <div class="view-head">
+      <div><h1>For makers</h1><p class="note">Five steps. The first one is already done.</p></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <h2>Your stall already exists</h2>
+        <p>Open <code>?u=your-github-name</code>. It lists your public repos, most starred first, with the support links from your GitHub funding file.</p>
+        <form class="lookup" id="lookup-guide" role="search">
+          <label class="hidden" for="who-guide">Your GitHub name</label>
+          <input id="who-guide" name="u" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="Your GitHub name">
+          <button type="submit">Open my stall</button>
+        </form>
+      </li>
+      <li>
+        <h2>Add prices and listings</h2>
+        <p>Put a <code>makerstall.json</code> in your profile repo (<code>name/name</code>). The <a id="format" target="_blank" rel="noopener">format</a> is one small file.</p>
+      </li>
+      <li>
+        <h2>Share the card</h2>
+        <p>Every stall draws its numbers as a picture. <b>Download the card</b> on your stall saves it, ready to post.</p>
+      </li>
+      <li>
+        <h2>Put the badge in your README</h2>
+        <p><b>Copy the badge</b> on your stall gives you one line of Markdown that links back to it.</p>
+      </li>
+      <li>
+        <h2>List yourself</h2>
+        <p>One press on GitHub puts you on the <a href="?v=makers">Makers</a> screen. A listed maker also gets a link that shows the stall's picture when it is posted in a chat or on a social site.</p>
+        <p><a class="button" id="join-guide" target="_blank" rel="noopener">List yourself</a></p>
+      </li>
+    </ol>
+    <p class="note view-foot">Makerstall takes no money and keeps no accounts. "Get it", "Pay the maker" and "Support" go to the maker's own links.</p>
   </section>
 
   <section id="stall" hidden>
@@ -76,7 +142,7 @@
       </div>
       <div class="actions" id="maker-actions"></div>
       <p class="note" id="stall-note"></p>
-      <p class="note" id="claim" hidden>Is this your stall? <a id="claim-link" target="_blank" rel="noopener">Put it on the start page</a>. One press on GitHub, and buyers and other makers can find you.</p>
+      <p class="note" id="claim" hidden>Is this your stall? <a id="claim-link" target="_blank" rel="noopener">Put it on the Makers screen</a>. One press on GitHub, and buyers and other makers can find you.</p>
       <figure class="card">
         <canvas id="card" role="img" aria-label="The stall's numbers as a picture"></canvas>
         <figcaption><button type="button" id="save-card">Download the card</button><button type="button" class="plain" id="copy-link">Copy the link</button><button type="button" class="plain" id="copy-badge">Copy the badge</button><span id="copied" role="status"></span></figcaption>
@@ -96,18 +162,19 @@
     </div>
   </section>
 
-  <section id="message" hidden><h1 id="message-title"></h1><p id="message-text"></p><a href="./">Back to the start</a></section>
+  <section id="message" hidden><h1 id="message-title"></h1><p id="message-text"></p><a class="button plain" href="./">Back to the start</a></section>
 </main>
 
 <footer>
-  <span>Makerstall <button type="button" class="link" id="versions-open">version history</button></span>
+  <span>Makerstall <button type="button" class="link versions-open" id="versions-open">version history</button></span>
   <span>Data comes live from GitHub. <a id="source" target="_blank" rel="noopener">Source code</a></span>
 </footer>
+</div>
 
 <dialog id="versions" aria-labelledby="versions-title">
   <div class="row-title"><h2 id="versions-title">Version history</h2><form method="dialog"><button class="plain">Close</button></form></div>
   <div id="versions-list"></div>
 </dialog>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>

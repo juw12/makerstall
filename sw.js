@@ -1,6 +1,6 @@
 // Keeps the page itself for offline use. Data from GitHub is not cached here: app.js keeps the last copy of each stall.
-const CACHE = "makerstall-b6";
-const SHELL = ["./", "index.html", "styles.css?v=6", "app.js?v=6", "core.js?v=6", "card.js?v=6", "versions.json", "makers.json", "s/index.json", "badge.svg", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png", "icons/sample-card.png", "fonts/Caprasimo-1.woff2", "fonts/Karla-1.woff2"];
+const CACHE = "makerstall-b7";
+const SHELL = ["./", "index.html", "styles.css?v=7", "app.js?v=7", "core.js?v=7", "card.js?v=7", "versions.json", "makers.json", "s/index.json", "badge.svg", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png", "icons/sample-card.png", "fonts/Caprasimo-1.woff2", "fonts/Karla-1.woff2"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));

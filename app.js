@@ -1,6 +1,6 @@
 // Makerstall page. Data is shown with textContent only (see el()): nothing from GitHub or a maker's file is ever HTML.
-import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, badgeMarkdown, buildStall, cairnLink, filterProjects, limitMessage, listingText, parseFunding, onTheFloor, readBoard, safeUrl, shareLink, validName } from "./core.js?v=6";
-import { drawCard, readTheme } from "./card.js?v=6";
+import { BUILD, HOME_REPO, MARKET_FILE, SHOWS, askLink, badgeMarkdown, buildStall, cairnLink, filterProjects, limitMessage, listingText, parseFunding, onTheFloor, pinnedName, readBoard, readRecent, rememberStall, safeUrl, shareLink, validName, viewOf } from "./core.js?v=7";
+import { drawCard, readTheme } from "./card.js?v=7";
 
 const API = "https://api.github.com";
 const RAW = "https://raw.githubusercontent.com";
@@ -79,8 +79,67 @@ async function loadStall(login) {
 
 const dateText = (time) => new Date(time).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
+const SECTIONS = ["home", "makers-view", "wanted-view", "guide-view", "stall", "message"];
+
 function show(id) {
-  for (const section of ["home", "stall", "message"]) $(section).hidden = section !== id;
+  for (const section of SECTIONS) $(section).hidden = section !== id;
+}
+
+// The directory and the wanted board: one lookup an hour, shared by every screen and by the numbers in the menu.
+let boardAsked = null;
+const loadBoard = () => (boardAsked ||= readBoardOnce());
+
+async function readBoardOnce() {
+  const pinned = (await optional("makers.json", "json")) || [];
+  let issues = [];
+  let note = "";
+  try { issues = (await saved("makerstall:board", () => github(`/repos/${HOME_REPO}/issues?state=open&per_page=100`))).data; } catch (failure) {
+    note = limitMessage(failure.status === 404 ? 0 : failure.status, failure.reset);
+  }
+  return { board: readBoard(issues, pinned), note };
+}
+
+const many = (count, one, more = one + "s") => `${count.toLocaleString("en-US")} ${count === 1 ? one : more}`;
+
+// The side menu. The screen that is open is marked; My stall and the stalls opened lately come from this browser's storage.
+function stallLink(entry, current) {
+  const link = el("a", { href: `?u=${entry.login}` }, [
+    el("img", { src: `https://github.com/${entry.login}.png?size=64`, alt: "", width: "26", height: "26" }),
+    el("span", { class: "label", text: entry.name }),
+  ]);
+  if (current && entry.login.toLowerCase() === current.toLowerCase()) link.setAttribute("aria-current", "page");
+  return el("li", {}, [link]);
+}
+
+function renderMenu(place) {
+  for (const link of $("nav").querySelectorAll("a")) {
+    if (link.dataset.view === place.view) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
+  }
+  const mine = pinnedName(store.get("makerstall:me"));
+  const recent = readRecent(store.get("makerstall:recent")).filter((entry) => entry.login.toLowerCase() !== mine.toLowerCase());
+  $("mine").replaceChildren(...(mine ? [stallLink({ login: mine, name: mine }, place.login)] : []));
+  $("mine-group").hidden = !mine;
+  $("recent").replaceChildren(...recent.map((entry) => stallLink(entry, place.login)));
+  $("recent-group").hidden = !recent.length;
+}
+
+async function menuNumbers() {
+  const { board } = await loadBoard();
+  $("nav-makers").textContent = board.makers.length ? board.makers.length.toLocaleString("en-US") : "";
+  $("nav-wanted").textContent = board.wanted.length ? board.wanted.length.toLocaleString("en-US") : "";
+  return board;
+}
+
+// On a phone the menu is a drawer over the page. While it is open the page behind it cannot be reached.
+const wide = matchMedia("(min-width: 1120px)");
+
+function setMenu(open, refocus = true) {
+  document.body.classList.toggle("menu-open", open);
+  $("menu-open").setAttribute("aria-expanded", String(open));
+  $("scrim").hidden = !open;
+  $("page").inert = open;
+  if (open) $("menu-close").focus();
+  else if (refocus) $("menu-open").focus();
 }
 
 function fail(title, words) {
@@ -178,37 +237,68 @@ async function openStall(login) {
   $("copy-badge").onclick = () => copy(badgeMarkdown(location.href, maker.login), "Badge copied. Paste it into your README.");
   renderProjects(maker.login, stall);
   show("stall");
+  store.set("makerstall:recent", rememberStall(store.get("makerstall:recent"), maker.login, maker.name));
+  offerPin(maker.login);
   offerPlace(maker.login);
+}
+
+// One plain button under the maker's links pins this stall to the menu as "My stall", or takes it off again.
+function offerPin(login) {
+  const pinned = pinnedName(store.get("makerstall:me")).toLowerCase() === login.toLowerCase();
+  const button = el("button", { type: "button", class: "plain", id: "pin", text: pinned ? "Take off my menu" : "Keep in my menu as My stall" });
+  button.onclick = () => {
+    store.set("makerstall:me", pinned ? "" : login);
+    offerPin(login);
+  };
+  const old = $("pin");
+  if (old) old.replaceWith(button); else $("maker-actions").append(button);
+  renderMenu({ view: "stall", login });
 }
 
 // A maker who opens their own stall and is not in the directory yet gets one line that says how to join.
 async function offerPlace(login) {
   $("claim").hidden = true;
-  let issues = [];
-  try { issues = (await saved("makerstall:board", () => github(`/repos/${HOME_REPO}/issues?state=open&per_page=100`))).data; } catch { return; }
-  const pinned = (await optional("makers.json", "json")) || [];
-  $("claim").hidden = onTheFloor(readBoard(issues, pinned), login);
+  const { board, note } = await loadBoard();
+  if (note) return;
+  $("claim").hidden = onTheFloor(board, login);
 }
 
 async function openHome() {
+  document.title = "Makerstall: every maker gets a stall";
   show("home");
-  const pinned = (await optional("makers.json", "json")) || [];
-  let issues = [];
-  let note = "";
-  try { issues = (await saved("makerstall:board", () => github(`/repos/${HOME_REPO}/issues?state=open&per_page=100`))).data; } catch (failure) {
-    note = limitMessage(failure.status === 404 ? 0 : failure.status, failure.reset);
-  }
-  const board = readBoard(issues, pinned);
+  const { board } = await loadBoard();
+  if (board.makers.length) $("door-makers").textContent = `${many(board.makers.length, "maker")} listed. See who is here.`;
+  $("door-wanted").textContent = board.wanted.length ? `${many(board.wanted.length, "open request")}. See what people are looking for.` : "Nothing is wanted right now. Be the first to ask.";
+}
+
+async function openMakers() {
+  document.title = "Makers on the floor · Makerstall";
+  show("makers-view");
+  $("makers-count").textContent = "Reading the list…";
+  const { board, note } = await loadBoard();
   $("makers").replaceChildren(...board.makers.map((maker) => el("li", {}, [
     el("a", { href: `?u=${maker.login}` }, [el("img", { src: `https://github.com/${maker.login}.png?size=96`, alt: "", width: "44", height: "44", loading: "lazy" }),
       el("span", {}, [el("b", { text: maker.login }), maker.note && el("small", { text: maker.note })])]),
   ])));
-  $("makers-note").textContent = "";
+  $("makers-count").textContent = `${many(board.makers.length, "maker")} listed.`;
+  $("makers-note").textContent = note;
+}
+
+async function openWanted() {
+  document.title = "Wanted · Makerstall";
+  show("wanted-view");
+  $("wanted-note").textContent = "Reading the board…";
+  const { board, note } = await loadBoard();
   $("wanted").replaceChildren(...board.wanted.map((entry) => el("li", {}, [
     el("a", { href: entry.url, text: entry.title }),
     el("small", { text: [entry.by && `@${entry.by}`, entry.day, `${entry.replies} repl${entry.replies === 1 ? "y" : "ies"}`].filter(Boolean).join(" · ") }),
   ])));
   $("wanted-note").textContent = board.wanted.length ? "" : note || "Nothing is wanted right now. Be the first to ask.";
+}
+
+function openGuide() {
+  document.title = "For makers · Makerstall";
+  show("guide-view");
 }
 
 async function openVersions() {
@@ -226,23 +316,36 @@ async function openVersions() {
 }
 
 function start() {
+  const join = `https://github.com/${HOME_REPO}/issues/new?template=join.yml`;
   $("versions-open").textContent = `build ${BUILD}, version history`;
-  $("source").href = `https://github.com/${HOME_REPO}`;
+  $("versions-side").textContent = `Build ${BUILD} · version history`;
+  for (const id of ["source", "source-side"]) $(id).href = `https://github.com/${HOME_REPO}`;
   $("format").href = `https://github.com/${HOME_REPO}#your-own-prices-and-listings`;
-  $("join").href = `https://github.com/${HOME_REPO}/issues/new?template=join.yml`;
-  $("claim-link").href = $("join").href;
+  for (const id of ["join", "join-guide", "claim-link"]) $(id).href = join;
   $("post").href = `https://github.com/${HOME_REPO}/issues/new?template=wanted.yml`;
-  $("versions-open").onclick = openVersions;
-  for (const [form, field] of [["lookup", "who"], ["lookup-home", "who-home"]]) $(form).onsubmit = (event) => {
+  for (const button of document.querySelectorAll(".versions-open")) button.onclick = openVersions;
+  for (const form of document.querySelectorAll("form.lookup")) form.onsubmit = (event) => {
     event.preventDefault();
-    const name = $(field).value.trim().replace(/^@/, "").replace(/^https:\/\/github\.com\//i, "").replace(/\/.*$/, "");
+    const name = form.elements.u.value.trim().replace(/^@/, "").replace(/^https:\/\/github\.com\//i, "").replace(/\/.*$/, "");
     if (validName(name)) location.search = `?u=${name}`;
     else fail("That is not a GitHub name", "A GitHub name has letters, digits and single dashes, 39 characters at most.");
   };
-  const asked = new URLSearchParams(location.search).get("u");
-  if (asked === null) openHome();
-  else if (validName(asked)) { $("who").value = asked; openStall(asked); }
-  else fail("That is not a GitHub name", "A GitHub name has letters, digits and single dashes, 39 characters at most.");
+
+  $("menu-open").onclick = () => setMenu(true);
+  $("menu-close").onclick = () => setMenu(false);
+  $("scrim").onclick = () => setMenu(false);
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && document.body.classList.contains("menu-open")) setMenu(false); });
+  wide.addEventListener("change", () => { if (document.body.classList.contains("menu-open")) setMenu(false, false); });
+
+  const place = viewOf(location.search);
+  renderMenu(place);
+  menuNumbers();
+  if (place.view === "stall") { $("who").value = place.login; openStall(place.login); }
+  else if (place.view === "badname") fail("That is not a GitHub name", "A GitHub name has letters, digits and single dashes, 39 characters at most.");
+  else if (place.view === "makers") openMakers();
+  else if (place.view === "wanted") openWanted();
+  else if (place.view === "guide") openGuide();
+  else openHome();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 
