@@ -5,7 +5,7 @@ One page of rules for how Makerstall looks and sounds. Change the page and this 
 ## What it should feel like
 
 A stall on a street market: goods laid out in rows, a price tag on each, the trader's name on the sign.
-Not a dashboard. A stranger who sees one screenshot with the logo cut off should still know it is Makerstall.
+It is an app, so the way around it is always in sight; the goods themselves are still a list, not a dashboard. A stranger who sees one screenshot with the logo cut off should still know it is Makerstall.
 
 ## Where the look comes from
 
@@ -45,6 +45,14 @@ Green and mustard never appear outside a price tag or a card bar. No gradients e
 
 ## Layout
 
+- The frame, 1120 px and wider: the awning across the whole top, under it a side menu 16rem wide that stays in
+  view, then one ink rule and the page. The page has a bar with the lookup, the screen, and a footer.
+- The frame, narrower: the same menu is a drawer over the page, opened by the Menu button in the bar and closed
+  by Close, Escape or a press beside it. Nothing slides: it is there or it is not.
+- The menu: four screens with a small line drawing each, then My stall and Opened lately when there are any,
+  the version history at the bottom. The open screen is ink with paper text; hover is an ink outline. No red.
+- A screen starts with its name in Caprasimo, one muted line, and at most one filled button on the right, over
+  a 2 px rule. Start keeps the big line and the lookup instead.
 - Stall, wide: the maker across the top left (photo, "Stall of", name), goods as ruled rows under it, the
   picture to post in a narrow right column that stays in view.
 - Stall, phone: one column in this order: maker, links, filters, goods, picture.

@@ -7,6 +7,14 @@ Live: **https://juw12.github.io/makerstall/** · example stall: https://juw12.gi
 
 ![Makerstall: a striped awning, the line "Every maker gets a stall" and the picture of a real stall](icons/social.png)
 
+## The app
+
+A side menu stays beside every screen: **Start** (the lookup), **Makers** (who is listed), **Wanted** (the request
+board) and **For makers** (five steps). On a phone it opens from the **Menu** button. Each screen has its own
+address (`?v=makers`, `?v=wanted`, `?v=guide`, a stall is `?u=<github-name>`), so Back and a shared link work.
+The menu also keeps **My stall** (one button on a stall puts it there) and the five stalls you **opened lately**;
+both live in your browser only.
+
 ## For buyers
 
 - Open a stall with `?u=<github-name>`, or type the name in the box. No account, nothing to install.
@@ -33,7 +41,7 @@ Live: **https://juw12.github.io/makerstall/** · example stall: https://juw12.gi
    ```
 
    ![My stall on Makerstall](badge.svg)
-5. **List yourself** on the start page: press *List yourself*. The directory shows the GitHub name that opened
+5. **List yourself** on the Makers screen: press *List yourself*. The directory shows the GitHub name that opened
    the request, so nobody can list somebody else. A listed maker also gets a link of the form
    `https://juw12.github.io/makerstall/s/your-github-name/`: posted in a chat or on a social site it shows the
    stall's picture, then opens the stall. A workflow makes that page a few minutes after you join and writes the
@@ -132,7 +140,7 @@ The version history is inside the app (footer, *version history*) and in [CHANGE
 
 ```
 python -m http.server 8765      # then open http://127.0.0.1:8765/
-node --test tests/              # 22 tests, including hostile text and links in a maker's file
+node --test tests/core.test.js # 27 tests, including hostile text and links in a maker's file
 python scripts/make_changelog.py --check
 python scripts/make_release.py   # the Windows and Mac files, into dist/
 python scripts/make_share.py juw12   # a listed maker's link-preview page in s/ (needs playwright and pillow)

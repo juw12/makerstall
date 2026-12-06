@@ -2,6 +2,15 @@
 
 Made from `versions.json` by `scripts/make_changelog.py`. Do not edit by hand.
 
+## Build 7 (2026-12-06): A side menu, and a screen for each thing
+
+- A side menu that stays on wide screens: Start, Makers, Wanted, For makers. The screen that is open is marked, and Makers and Wanted show how many entries they hold
+- On a phone the same menu opens from a Menu button at the top and closes with Close, Escape or a press beside it
+- Makers, Wanted and For makers are screens of their own with an address each (?v=makers, ?v=wanted, ?v=guide), so Back and a shared link work. The start screen keeps the lookup and links to the three
+- For makers is five steps, with a box that opens your own stall
+- My stall: one button on a stall keeps it in the menu. Opened lately: the last five stalls you opened. Both are kept in this browser only
+- The version history button in the footer is 44 px tall, so a finger can hit it (it was 23 px)
+
 ## Build 6 (2026-12-04): Look inside a project, and the same prices in Cairn
 
 - Look inside, on every project: opens its page in Cairn with its pictures, README, releases and latest changes, so a buyer can see what it is made of before paying or installing
