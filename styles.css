@@ -47,7 +47,7 @@ button, .button { background: var(--text); color: var(--back); border: 2px solid
 button:hover, .button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 button.plain, .button.plain { background: none; color: var(--text); border: 0; padding: 0; min-height: 44px; font-weight: 400; text-decoration: underline; }
 button.plain:hover, .button.plain:hover { color: var(--accent); background: none; }
-button.link { background: none; border: 0; color: var(--text); padding: 0; min-height: 0; font-weight: 400; text-decoration: underline; }
+button.link { background: none; border: 0; color: var(--text); padding: 0; min-height: 44px; font-weight: 400; text-decoration: underline; }
 select, #find { background: var(--panel); color: var(--text); border: 2px solid var(--line); border-radius: 3px; padding: 0 .7rem; }
 
 main { max-width: 76rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 4rem; }
