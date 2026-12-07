@@ -573,6 +573,12 @@
    "url": "https://juw12.github.io/scentvec/",
    "listings": [
     {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2027-01-07",
+     "url": ""
+    },
+    {
      "site": "TinyLaunch",
      "status": "scheduled, pending review",
      "date": "2027-06-28",
