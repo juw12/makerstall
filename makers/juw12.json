@@ -77,7 +77,7 @@
   "cairn": {
    "name": "Cairn",
    "tagline": "A second brain that lives in your Git repo as Markdown",
-   "price": "$9 or free",
+   "price": "free_options",
    "url": "https://juw12.github.io/cairn/",
    "listings": [
     {
@@ -98,8 +98,7 @@
      "date": "",
      "url": "https://peerpush.com/p/cairn-42ab7421"
     }
-   ],
-   "buy": "https://github.com/sponsors/juw12/sponsorships?frequency=one-time&amount=9"
+   ]
   },
   "earlystar": {
    "name": "EarlyStar",
