@@ -225,6 +225,12 @@
    "url": "https://juw12.github.io/jepret/",
    "listings": [
     {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2027-01-08",
+     "url": ""
+    },
+    {
      "site": "TinyLaunch",
      "status": "scheduled, pending review",
      "date": "2027-07-05",
