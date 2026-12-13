@@ -287,6 +287,12 @@
    "url": "https://juw12.github.io/lahap/",
    "listings": [
     {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2027-01-14",
+     "url": ""
+    },
+    {
      "site": "TinyLaunch",
      "status": "scheduled, pending review",
      "date": "2027-08-16",
@@ -349,6 +355,12 @@
    "price": "$5 or free",
    "url": "https://juw12.github.io/meetline/",
    "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2027-01-12",
+     "url": ""
+    },
     {
      "site": "TinyLaunch",
      "status": "scheduled, pending review",
@@ -469,6 +481,12 @@
    "price": "$5 or free",
    "url": "https://juw12.github.io/nudge/",
    "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2027-01-11",
+     "url": ""
+    },
     {
      "site": "TinyLaunch",
      "status": "scheduled, pending review",
@@ -674,6 +692,12 @@
    "url": "https://juw12.github.io/tagalong/",
    "listings": [
     {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2027-01-10",
+     "url": ""
+    },
+    {
      "site": "TinyLaunch",
      "status": "scheduled, pending review",
      "date": "2027-07-19",
@@ -826,6 +850,12 @@
    "price": "$5 or free",
    "url": "https://juw12.github.io/vow/",
    "listings": [
+    {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2027-01-13",
+     "url": ""
+    },
     {
      "site": "TinyLaunch",
      "status": "scheduled, pending review",
