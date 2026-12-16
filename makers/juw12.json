@@ -18,6 +18,12 @@
    "url": "https://juw12.github.io/batam-uncle-says/",
    "listings": [
     {
+     "site": "Product Hunt",
+     "status": "scheduled",
+     "date": "2027-01-16",
+     "url": ""
+    },
+    {
      "site": "TinyLaunch",
      "status": "scheduled, pending review",
      "date": "2027-08-30",
